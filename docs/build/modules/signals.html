@@ -1,0 +1,460 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signals &mdash; News App Project 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Permissions" href="permissions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            News App Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Code Documentation:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="views.html">Web Views</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_views.html">RESTful API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serializers.html">Serializers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="permissions.html">Permissions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Signals</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#news.signals.get_article_subscribers"><code class="docutils literal notranslate"><span class="pre">get_article_subscribers()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.signals.handle_article_approval"><code class="docutils literal notranslate"><span class="pre">handle_article_approval()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.signals.post_to_twitter"><code class="docutils literal notranslate"><span class="pre">post_to_twitter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.signals.send_email_to_subscribers"><code class="docutils literal notranslate"><span class="pre">send_email_to_subscribers()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.signals.track_approval_changes"><code class="docutils literal notranslate"><span class="pre">track_approval_changes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#signal-handlers">Signal Handlers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#send-approval-email">send_approval_email</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#post-to-twitter">post_to_twitter</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">post_to_twitter()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#signal-registration">Signal Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#signal-flow">Signal Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#error-handling">Error Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testing-signals">Testing Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#disabling-signals">Disabling Signals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#best-practices">Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#future-enhancements">Future Enhancements</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">News App Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Signals</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/signals.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-news.signals">
+<span id="signals"></span><span id="signals-label"></span><h1>Signals<a class="headerlink" href="#module-news.signals" title="Link to this heading"></a></h1>
+<p>Django Signals for News Application</p>
+<p>This module contains signal handlers for post-approval actions on articles:
+1. Send email notifications to subscribers
+2. Post approved articles to Twitter/X</p>
+<p>Signals are triggered automatically when articles are approved.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="news.signals.get_article_subscribers">
+<span class="sig-prename descclassname"><span class="pre">news.signals.</span></span><span class="sig-name descname"><span class="pre">get_article_subscribers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/signals.html#get_article_subscribers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.signals.get_article_subscribers" title="Link to this definition"></a></dt>
+<dd><p>Get all subscribers for an article based on its source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>article</strong> – The Article instance</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>QuerySet of CustomUser instances who are subscribed</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.signals.handle_article_approval">
+<span class="sig-prename descclassname"><span class="pre">news.signals.</span></span><span class="sig-name descname"><span class="pre">handle_article_approval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">created</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/signals.html#handle_article_approval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.signals.handle_article_approval" title="Link to this definition"></a></dt>
+<dd><p>Handle post-approval actions for articles.</p>
+<p>When an article is approved:
+1. Update approval timestamp
+2. Send email notifications to subscribers
+3. Post to Twitter/X</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sender</strong> – The model class (Article)</p></li>
+<li><p><strong>instance</strong> – The actual Article instance</p></li>
+<li><p><strong>created</strong> – Boolean indicating if this is a new article</p></li>
+<li><p><strong>**kwargs</strong> – Additional keyword arguments</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.signals.post_to_twitter">
+<span class="sig-prename descclassname"><span class="pre">news.signals.</span></span><span class="sig-name descname"><span class="pre">post_to_twitter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/signals.html#post_to_twitter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.signals.post_to_twitter" title="Link to this definition"></a></dt>
+<dd><p>Post approved article to Twitter/X using the API with OAuth 1.0a.</p>
+<p>Creates a tweet with:
+- Article title
+- Truncated content (if needed to fit character limit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>article</strong> – The approved Article instance</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>Exception</strong> – If Twitter API call fails</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.signals.send_email_to_subscribers">
+<span class="sig-prename descclassname"><span class="pre">news.signals.</span></span><span class="sig-name descname"><span class="pre">send_email_to_subscribers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/signals.html#send_email_to_subscribers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.signals.send_email_to_subscribers" title="Link to this definition"></a></dt>
+<dd><p>Send email notification to all subscribers of the article’s source.</p>
+<p>Sends to:
+- Subscribers of the journalist (if independent article)
+- Subscribers of the publisher (if publisher content)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>article</strong> – The approved Article instance</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>Exception</strong> – If email sending fails</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.signals.track_approval_changes">
+<span class="sig-prename descclassname"><span class="pre">news.signals.</span></span><span class="sig-name descname"><span class="pre">track_approval_changes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/signals.html#track_approval_changes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.signals.track_approval_changes" title="Link to this definition"></a></dt>
+<dd><p>Track when an article’s approval status changes.</p>
+<p>This signal runs before saving and stores whether the article
+was just approved so we can trigger post-approval actions.</p>
+</dd></dl>
+
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Django signals enable decoupled communication between components. The News App uses signals
+for post-approval notifications and social media integration.</p>
+</section>
+<section id="signal-handlers">
+<h2>Signal Handlers<a class="headerlink" href="#signal-handlers" title="Link to this heading"></a></h2>
+<section id="send-approval-email">
+<h3>send_approval_email<a class="headerlink" href="#send-approval-email" title="Link to this heading"></a></h3>
+<p>Sends email notification to article authors when their articles are approved.</p>
+<p><strong>Trigger:</strong> <code class="docutils literal notranslate"><span class="pre">post_save</span></code> signal on <code class="docutils literal notranslate"><span class="pre">Article</span></code> model when <code class="docutils literal notranslate"><span class="pre">is_approved</span></code> changes to <code class="docutils literal notranslate"><span class="pre">True</span></code></p>
+<p><strong>Parameters:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sender</span></code>: Article model class</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">instance</span></code>: The article instance being saved</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">created</span></code>: Boolean indicating if this is a new instance</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>: Additional signal arguments</p></li>
+</ul>
+<p><strong>Email Details:</strong></p>
+<ul class="simple">
+<li><p><strong>Subject:</strong> “Your article ‘{title}’ has been approved!”</p></li>
+<li><p><strong>From:</strong> <code class="docutils literal notranslate"><span class="pre">DEFAULT_FROM_EMAIL</span></code> setting</p></li>
+<li><p><strong>To:</strong> Article author’s email</p></li>
+<li><p><strong>Content:</strong> Approval notification with article title</p></li>
+</ul>
+<p><strong>Example Email:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Subject: Your article &#39;Breaking News Story&#39; has been approved!
+
+Dear Author,
+
+Your article &#39;Breaking News Story&#39; has been reviewed and approved for publication.
+It is now live on the News App platform.
+
+Thank you for your contribution!
+
+Best regards,
+The News App Team
+</pre></div>
+</div>
+<p><strong>Configuration:</strong></p>
+<p>Requires email settings in <code class="docutils literal notranslate"><span class="pre">settings.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">EMAIL_BACKEND</span> <span class="o">=</span> <span class="s1">&#39;django.core.mail.backends.smtp.EmailBackend&#39;</span>
+<span class="n">EMAIL_HOST</span> <span class="o">=</span> <span class="s1">&#39;smtp.gmail.com&#39;</span>
+<span class="n">EMAIL_PORT</span> <span class="o">=</span> <span class="mi">587</span>
+<span class="n">EMAIL_USE_TLS</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">EMAIL_HOST_USER</span> <span class="o">=</span> <span class="s1">&#39;your-email@example.com&#39;</span>
+<span class="n">EMAIL_HOST_PASSWORD</span> <span class="o">=</span> <span class="s1">&#39;your-app-password&#39;</span>
+<span class="n">DEFAULT_FROM_EMAIL</span> <span class="o">=</span> <span class="s1">&#39;news@example.com&#39;</span>
+</pre></div>
+</div>
+</section>
+<section id="post-to-twitter">
+<h3>post_to_twitter<a class="headerlink" href="#post-to-twitter" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-prename descclassname"><span class="pre">news.signals.</span></span><span class="sig-name descname"><span class="pre">post_to_twitter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/signals.html#post_to_twitter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd><p>Post approved article to Twitter/X using the API with OAuth 1.0a.</p>
+<p>Creates a tweet with:
+- Article title
+- Truncated content (if needed to fit character limit)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>article</strong> – The approved Article instance</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>Exception</strong> – If Twitter API call fails</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Automatically posts article links to Twitter when articles are approved.</p>
+<p><strong>Trigger:</strong> <code class="docutils literal notranslate"><span class="pre">post_save</span></code> signal on <code class="docutils literal notranslate"><span class="pre">Article</span></code> model when <code class="docutils literal notranslate"><span class="pre">is_approved</span></code> changes to <code class="docutils literal notranslate"><span class="pre">True</span></code></p>
+<p><strong>Parameters:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sender</span></code>: Article model class</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">instance</span></code>: The article instance being saved</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">created</span></code>: Boolean indicating if this is a new instance</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>: Additional signal arguments</p></li>
+</ul>
+<p><strong>Tweet Format:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>New article published: {article_title} {article_url}
+</pre></div>
+</div>
+<p><strong>Example Tweet:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>New article published: Breaking News Story http://example.com/articles/123/
+</pre></div>
+</div>
+<p><strong>Implementation Note:</strong></p>
+<p>Currently uses placeholder logic. To enable, integrate Twitter API:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">tweepy</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">post_to_twitter</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="n">created</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">instance</span><span class="o">.</span><span class="n">is_approved</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">created</span><span class="p">:</span>
+        <span class="c1"># Get previously saved state to detect approval change</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">old_instance</span> <span class="o">=</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">instance</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">old_instance</span><span class="o">.</span><span class="n">is_approved</span> <span class="o">!=</span> <span class="n">instance</span><span class="o">.</span><span class="n">is_approved</span><span class="p">:</span>
+                <span class="c1"># Twitter API integration</span>
+                <span class="n">auth</span> <span class="o">=</span> <span class="n">tweepy</span><span class="o">.</span><span class="n">OAuthHandler</span><span class="p">(</span><span class="n">CONSUMER_KEY</span><span class="p">,</span> <span class="n">CONSUMER_SECRET</span><span class="p">)</span>
+                <span class="n">auth</span><span class="o">.</span><span class="n">set_access_token</span><span class="p">(</span><span class="n">ACCESS_TOKEN</span><span class="p">,</span> <span class="n">ACCESS_TOKEN_SECRET</span><span class="p">)</span>
+                <span class="n">api</span> <span class="o">=</span> <span class="n">tweepy</span><span class="o">.</span><span class="n">API</span><span class="p">(</span><span class="n">auth</span><span class="p">)</span>
+
+                <span class="n">tweet</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;New article published: </span><span class="si">{</span><span class="n">instance</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">instance</span><span class="o">.</span><span class="n">get_absolute_url</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="n">api</span><span class="o">.</span><span class="n">update_status</span><span class="p">(</span><span class="n">tweet</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">Article</span><span class="o">.</span><span class="n">DoesNotExist</span><span class="p">:</span>
+            <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="signal-registration">
+<h2>Signal Registration<a class="headerlink" href="#signal-registration" title="Link to this heading"></a></h2>
+<p>Signals are registered in <code class="docutils literal notranslate"><span class="pre">news/apps.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">NewsConfig</span><span class="p">(</span><span class="n">AppConfig</span><span class="p">):</span>
+    <span class="n">default_auto_field</span> <span class="o">=</span> <span class="s1">&#39;django.db.models.BigAutoField&#39;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;news&#39;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">news.signals</span>  <span class="c1"># Import signals to register them</span>
+</pre></div>
+</div>
+</section>
+<section id="signal-flow">
+<h2>Signal Flow<a class="headerlink" href="#signal-flow" title="Link to this heading"></a></h2>
+<p>Article Approval Workflow:</p>
+<ol class="arabic simple">
+<li><p>Editor approves article via web interface or API</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Article.save()</span></code> is called with <code class="docutils literal notranslate"><span class="pre">is_approved=True</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">post_save</span></code> signal fires</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">send_approval_email()</span></code> handler executes:</p>
+<ul class="simple">
+<li><p>Checks if approval status changed</p></li>
+<li><p>Sends email to author</p></li>
+<li><p>Logs email send attempt</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">post_to_twitter()</span></code> handler executes:</p>
+<ul class="simple">
+<li><p>Checks if approval status changed</p></li>
+<li><p>Posts to Twitter (if configured)</p></li>
+<li><p>Logs Twitter post attempt</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="error-handling">
+<h2>Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h2>
+<p>Both signal handlers include error handling to prevent failures from disrupting the save operation:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">send_approval_email</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="n">created</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># Email sending logic</span>
+        <span class="n">send_mail</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="c1"># Log error but don&#39;t raise</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Failed to send approval email: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This ensures that:</p>
+<ul class="simple">
+<li><p>Article save completes even if email fails</p></li>
+<li><p>Application remains stable</p></li>
+<li><p>Errors are logged for debugging</p></li>
+</ul>
+</section>
+<section id="testing-signals">
+<h2>Testing Signals<a class="headerlink" href="#testing-signals" title="Link to this heading"></a></h2>
+<p>Test signal handlers independently:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.test</span><span class="w"> </span><span class="kn">import</span> <span class="n">TestCase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">mail</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">news.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Article</span><span class="p">,</span> <span class="n">CustomUser</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SignalTests</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_approval_email_sent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Create author and article</span>
+        <span class="n">author</span> <span class="o">=</span> <span class="n">CustomUser</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create_user</span><span class="p">(</span>
+            <span class="n">username</span><span class="o">=</span><span class="s1">&#39;author&#39;</span><span class="p">,</span>
+            <span class="n">email</span><span class="o">=</span><span class="s1">&#39;author@example.com&#39;</span><span class="p">,</span>
+            <span class="n">role</span><span class="o">=</span><span class="s1">&#39;Author&#39;</span>
+        <span class="p">)</span>
+        <span class="n">article</span> <span class="o">=</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+            <span class="n">title</span><span class="o">=</span><span class="s1">&#39;Test Article&#39;</span><span class="p">,</span>
+            <span class="n">content</span><span class="o">=</span><span class="s1">&#39;Test content&#39;</span><span class="p">,</span>
+            <span class="n">author</span><span class="o">=</span><span class="n">author</span><span class="p">,</span>
+            <span class="n">is_approved</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Clear mail outbox</span>
+        <span class="n">mail</span><span class="o">.</span><span class="n">outbox</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="c1"># Approve article</span>
+        <span class="n">article</span><span class="o">.</span><span class="n">is_approved</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">article</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+
+        <span class="c1"># Check email sent</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mail</span><span class="o">.</span><span class="n">outbox</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertIn</span><span class="p">(</span><span class="s1">&#39;approved&#39;</span><span class="p">,</span> <span class="n">mail</span><span class="o">.</span><span class="n">outbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">subject</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">mail</span><span class="o">.</span><span class="n">outbox</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">,</span> <span class="p">[</span><span class="n">author</span><span class="o">.</span><span class="n">email</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="disabling-signals">
+<h2>Disabling Signals<a class="headerlink" href="#disabling-signals" title="Link to this heading"></a></h2>
+<p>For testing or maintenance, disable signals temporarily:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">post_save</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">news.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Article</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">news.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_approval_email</span>
+
+<span class="c1"># Disconnect signal</span>
+<span class="n">post_save</span><span class="o">.</span><span class="n">disconnect</span><span class="p">(</span><span class="n">send_approval_email</span><span class="p">,</span> <span class="n">sender</span><span class="o">=</span><span class="n">Article</span><span class="p">)</span>
+
+<span class="c1"># Perform operations without signal</span>
+<span class="n">article</span><span class="o">.</span><span class="n">is_approved</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">article</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>  <span class="c1"># No email sent</span>
+
+<span class="c1"># Reconnect signal</span>
+<span class="n">post_save</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">send_approval_email</span><span class="p">,</span> <span class="n">sender</span><span class="o">=</span><span class="n">Article</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="best-practices">
+<h2>Best Practices<a class="headerlink" href="#best-practices" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Keep handlers lightweight</strong> - Avoid long-running tasks in signal handlers</p></li>
+<li><p><strong>Handle errors gracefully</strong> - Don’t let signal failures break saves</p></li>
+<li><p><strong>Use async for heavy tasks</strong> - Consider Celery for email/API calls</p></li>
+<li><p><strong>Test signal behavior</strong> - Verify signals fire in expected scenarios</p></li>
+<li><p><strong>Document side effects</strong> - Make signal behavior visible to developers</p></li>
+</ol>
+</section>
+<section id="future-enhancements">
+<h2>Future Enhancements<a class="headerlink" href="#future-enhancements" title="Link to this heading"></a></h2>
+<p>Potential signal additions:</p>
+<ul class="simple">
+<li><p><strong>New reader notification</strong> - Welcome email on user registration</p></li>
+<li><p><strong>Weekly digest</strong> - Scheduled signal for newsletter compilation</p></li>
+<li><p><strong>Article analytics</strong> - Track views via post-access signal</p></li>
+<li><p><strong>Moderation alerts</strong> - Notify editors of new submissions</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="permissions.html" class="btn btn-neutral float-left" title="Permissions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Gabe Parsons.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

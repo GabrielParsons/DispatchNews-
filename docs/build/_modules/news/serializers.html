@@ -1,0 +1,492 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>news.serializers &mdash; News App Project 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            News App Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Usage Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Code Documentation:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules/models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modules/views.html">Web Views</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modules/api_views.html">RESTful API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modules/serializers.html">Serializers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modules/permissions.html">Permissions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../modules/signals.html">Signals</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">News App Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">news.serializers</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for news.serializers</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Django REST Framework Serializers for News API</span>
+
+<span class="sd">This module defines serializers for converting Django model instances to/from</span>
+<span class="sd">JSON format for use in the RESTful API. Each serializer handles validation,</span>
+<span class="sd">nested relationships, and field transformations.</span>
+
+<span class="sd">Serializer Classes:</span>
+<span class="sd">    UserSerializer:</span>
+<span class="sd">        Basic user information serializer</span>
+<span class="sd">        Fields: id, username, email, first_name, last_name, role</span>
+<span class="sd">        Read-only: role_display</span>
+<span class="sd">    </span>
+<span class="sd">    PublisherSerializer:</span>
+<span class="sd">        Publisher data with statistics</span>
+<span class="sd">        Fields: id, name, description, website, article_count, journalist_count</span>
+<span class="sd">        Includes computed fields for counts</span>
+<span class="sd">    </span>
+<span class="sd">    ArticleListSerializer:</span>
+<span class="sd">        Lightweight article representation for lists</span>
+<span class="sd">        Fields: id, title, author, publisher, created_at, approved</span>
+<span class="sd">        Optimized for performance with select_related</span>
+<span class="sd">    </span>
+<span class="sd">    ArticleDetailSerializer:</span>
+<span class="sd">        Complete article information</span>
+<span class="sd">        Fields: All ArticleListSerializer fields plus content, approved_by, approved_at</span>
+<span class="sd">        Includes nested author and publisher details</span>
+<span class="sd">    </span>
+<span class="sd">    ArticleCreateSerializer:</span>
+<span class="sd">        Serializer for creating/updating articles</span>
+<span class="sd">        Fields: title, content, publisher</span>
+<span class="sd">        Author automatically set from request user</span>
+<span class="sd">    </span>
+<span class="sd">    NewsletterSerializer:</span>
+<span class="sd">        Newsletter with article summaries</span>
+<span class="sd">        Fields: id, title, description, author, articles, created_at</span>
+<span class="sd">        Includes nested article data</span>
+<span class="sd">    </span>
+<span class="sd">    NewsletterCreateSerializer:</span>
+<span class="sd">        Serializer for creating/updating newsletters</span>
+<span class="sd">        Fields: title, description, articles</span>
+<span class="sd">        Validates article selection and author ownership</span>
+
+<span class="sd">Usage:</span>
+<span class="sd">    # Serialize a single object</span>
+<span class="sd">    serializer = ArticleDetailSerializer(article)</span>
+<span class="sd">    data = serializer.data</span>
+<span class="sd">    </span>
+<span class="sd">    # Serialize a queryset</span>
+<span class="sd">    serializer = ArticleListSerializer(articles, many=True)</span>
+<span class="sd">    data = serializer.data</span>
+<span class="sd">    </span>
+<span class="sd">    # Deserialize and validate</span>
+<span class="sd">    serializer = ArticleCreateSerializer(data=request.data)</span>
+<span class="sd">    if serializer.is_valid():</span>
+<span class="sd">        article = serializer.save(author=request.user)</span>
+
+<span class="sd">Author:</span>
+<span class="sd">    Django News Application Team</span>
+
+<span class="sd">Created:</span>
+<span class="sd">    February 2026</span>
+
+<span class="sd">Dependencies:</span>
+<span class="sd">    - Django REST Framework 3.14.0</span>
+<span class="sd">    - news.models: Article, Newsletter, Publisher, CustomUser</span>
+<span class="sd">&quot;&quot;&quot;</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">serializers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib.auth</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_user_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Article</span><span class="p">,</span> <span class="n">Newsletter</span><span class="p">,</span> <span class="n">Publisher</span>
+
+<span class="n">User</span> <span class="o">=</span> <span class="n">get_user_model</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="UserSerializer">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.UserSerializer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UserSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Serializer for CustomUser model.</span>
+<span class="sd">    </span>
+<span class="sd">    Provides basic user information for API responses.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+    <span class="n">role_display</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s1">&#39;get_role_display&#39;</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    
+<div class="viewcode-block" id="UserSerializer.Meta">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.UserSerializer.Meta">[docs]</a>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">User</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;username&#39;</span><span class="p">,</span> <span class="s1">&#39;email&#39;</span><span class="p">,</span> <span class="s1">&#39;first_name&#39;</span><span class="p">,</span> <span class="s1">&#39;last_name&#39;</span><span class="p">,</span> <span class="s1">&#39;role&#39;</span><span class="p">,</span> <span class="s1">&#39;role_display&#39;</span><span class="p">]</span>
+        <span class="n">read_only_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;role_display&#39;</span><span class="p">]</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="PublisherSerializer">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.PublisherSerializer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PublisherSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Serializer for Publisher model.</span>
+<span class="sd">    </span>
+<span class="sd">    Includes basic publisher information and counts.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+    <span class="n">article_count</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">SerializerMethodField</span><span class="p">()</span>
+    
+<div class="viewcode-block" id="PublisherSerializer.Meta">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.PublisherSerializer.Meta">[docs]</a>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Publisher</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span><span class="p">,</span> <span class="s1">&#39;website&#39;</span><span class="p">,</span> <span class="s1">&#39;article_count&#39;</span><span class="p">,</span> <span class="s1">&#39;created_at&#39;</span><span class="p">]</span>
+        <span class="n">read_only_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;created_at&#39;</span><span class="p">]</span></div>
+
+    
+<div class="viewcode-block" id="PublisherSerializer.get_article_count">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.PublisherSerializer.get_article_count">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_article_count</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the number of approved articles for this publisher.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">obj</span><span class="o">.</span><span class="n">articles</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">approved</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ArticleListSerializer">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleListSerializer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArticleListSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Serializer for Article list views.</span>
+<span class="sd">    </span>
+<span class="sd">    Provides summary information for article listings.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+    <span class="n">author_name</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">SerializerMethodField</span><span class="p">()</span>
+    <span class="n">publisher_name</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">SerializerMethodField</span><span class="p">()</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">SerializerMethodField</span><span class="p">()</span>
+    <span class="n">approved_by_name</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">SerializerMethodField</span><span class="p">()</span>
+    
+<div class="viewcode-block" id="ArticleListSerializer.Meta">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleListSerializer.Meta">[docs]</a>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;title&#39;</span><span class="p">,</span> <span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="s1">&#39;author_name&#39;</span><span class="p">,</span> <span class="s1">&#39;publisher&#39;</span><span class="p">,</span> <span class="s1">&#39;publisher_name&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;source&#39;</span><span class="p">,</span> <span class="s1">&#39;approved&#39;</span><span class="p">,</span> <span class="s1">&#39;approved_by&#39;</span><span class="p">,</span> <span class="s1">&#39;approved_by_name&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;created_at&#39;</span><span class="p">,</span> <span class="s1">&#39;updated_at&#39;</span>
+        <span class="p">]</span>
+        <span class="n">read_only_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;created_at&#39;</span><span class="p">,</span> <span class="s1">&#39;updated_at&#39;</span><span class="p">,</span> <span class="s1">&#39;approved_by&#39;</span><span class="p">,</span> <span class="s1">&#39;approved_at&#39;</span><span class="p">]</span></div>
+
+    
+<div class="viewcode-block" id="ArticleListSerializer.get_author_name">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleListSerializer.get_author_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_author_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the author&#39;s full name or username.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">author</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">obj</span><span class="o">.</span><span class="n">author</span><span class="o">.</span><span class="n">get_full_name</span><span class="p">()</span> <span class="ow">or</span> <span class="n">obj</span><span class="o">.</span><span class="n">author</span><span class="o">.</span><span class="n">username</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+    
+<div class="viewcode-block" id="ArticleListSerializer.get_publisher_name">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleListSerializer.get_publisher_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_publisher_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the publisher&#39;s name.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">obj</span><span class="o">.</span><span class="n">publisher</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">publisher</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+    
+<div class="viewcode-block" id="ArticleListSerializer.get_source">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleListSerializer.get_source">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the source of the article (author or publisher).&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">get_source</span><span class="p">())</span></div>
+
+    
+<div class="viewcode-block" id="ArticleListSerializer.get_approved_by_name">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleListSerializer.get_approved_by_name">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_approved_by_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the name of the editor who approved the article.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">obj</span><span class="o">.</span><span class="n">approved_by</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">obj</span><span class="o">.</span><span class="n">approved_by</span><span class="o">.</span><span class="n">get_full_name</span><span class="p">()</span> <span class="ow">or</span> <span class="n">obj</span><span class="o">.</span><span class="n">approved_by</span><span class="o">.</span><span class="n">username</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ArticleDetailSerializer">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleDetailSerializer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArticleDetailSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Serializer for Article detail views.</span>
+<span class="sd">    </span>
+<span class="sd">    Includes full article content and related information.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+    <span class="n">author_details</span> <span class="o">=</span> <span class="n">UserSerializer</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">publisher_details</span> <span class="o">=</span> <span class="n">PublisherSerializer</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s1">&#39;publisher&#39;</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">approved_by_details</span> <span class="o">=</span> <span class="n">UserSerializer</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s1">&#39;approved_by&#39;</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">SerializerMethodField</span><span class="p">()</span>
+    <span class="n">is_independent</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">(</span><span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">is_publisher_content</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">(</span><span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    
+<div class="viewcode-block" id="ArticleDetailSerializer.Meta">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleDetailSerializer.Meta">[docs]</a>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;title&#39;</span><span class="p">,</span> <span class="s1">&#39;content&#39;</span><span class="p">,</span> <span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="s1">&#39;author_details&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;publisher&#39;</span><span class="p">,</span> <span class="s1">&#39;publisher_details&#39;</span><span class="p">,</span> <span class="s1">&#39;source&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;is_independent&#39;</span><span class="p">,</span> <span class="s1">&#39;is_publisher_content&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;approved&#39;</span><span class="p">,</span> <span class="s1">&#39;approved_by&#39;</span><span class="p">,</span> <span class="s1">&#39;approved_by_details&#39;</span><span class="p">,</span> <span class="s1">&#39;approved_at&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;created_at&#39;</span><span class="p">,</span> <span class="s1">&#39;updated_at&#39;</span>
+        <span class="p">]</span>
+        <span class="n">read_only_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;approved_by&#39;</span><span class="p">,</span> <span class="s1">&#39;approved_at&#39;</span><span class="p">,</span> <span class="s1">&#39;created_at&#39;</span><span class="p">,</span> <span class="s1">&#39;updated_at&#39;</span><span class="p">]</span></div>
+
+    
+<div class="viewcode-block" id="ArticleDetailSerializer.get_source">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleDetailSerializer.get_source">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get the source of the article.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">get_source</span><span class="p">())</span></div>
+
+    
+<div class="viewcode-block" id="ArticleDetailSerializer.validate">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleDetailSerializer.validate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Validate that article has either author OR publisher, not both.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">author</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;author&#39;</span><span class="p">)</span>
+        <span class="n">publisher</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;publisher&#39;</span><span class="p">)</span>
+        
+        <span class="c1"># For updates, get current values if not provided</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">instance</span><span class="p">:</span>
+            <span class="n">author</span> <span class="o">=</span> <span class="n">author</span> <span class="k">if</span> <span class="s1">&#39;author&#39;</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">author</span>
+            <span class="n">publisher</span> <span class="o">=</span> <span class="n">publisher</span> <span class="k">if</span> <span class="s1">&#39;publisher&#39;</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">publisher</span>
+        
+        <span class="c1"># Validate mutual exclusivity</span>
+        <span class="k">if</span> <span class="n">author</span> <span class="ow">and</span> <span class="n">publisher</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span>
+                <span class="s2">&quot;Article cannot have both an author and a publisher.&quot;</span>
+            <span class="p">)</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">author</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">publisher</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span>
+                <span class="s2">&quot;Article must have either an author or a publisher.&quot;</span>
+            <span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">data</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ArticleCreateSerializer">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleCreateSerializer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ArticleCreateSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Serializer for creating articles.</span>
+<span class="sd">    </span>
+<span class="sd">    Used by journalists to create new articles.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+<div class="viewcode-block" id="ArticleCreateSerializer.Meta">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleCreateSerializer.Meta">[docs]</a>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Article</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;title&#39;</span><span class="p">,</span> <span class="s1">&#39;content&#39;</span><span class="p">,</span> <span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="s1">&#39;publisher&#39;</span><span class="p">]</span></div>
+
+    
+<div class="viewcode-block" id="ArticleCreateSerializer.validate">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.ArticleCreateSerializer.validate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Validate article creation.</span>
+<span class="sd">        </span>
+<span class="sd">        - Ensure user is creating for themselves or a valid publisher</span>
+<span class="sd">        - Validate mutual exclusivity of author/publisher</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;request&#39;</span><span class="p">)</span>
+        <span class="n">user</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span> <span class="k">if</span> <span class="n">request</span> <span class="k">else</span> <span class="kc">None</span>
+        
+        <span class="n">author</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;author&#39;</span><span class="p">)</span>
+        <span class="n">publisher</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;publisher&#39;</span><span class="p">)</span>
+        
+        <span class="c1"># Validate mutual exclusivity</span>
+        <span class="k">if</span> <span class="n">author</span> <span class="ow">and</span> <span class="n">publisher</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span>
+                <span class="s2">&quot;Article cannot have both an author and a publisher.&quot;</span>
+            <span class="p">)</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">author</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">publisher</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span>
+                <span class="s2">&quot;Article must have either an author or a publisher.&quot;</span>
+            <span class="p">)</span>
+        
+        <span class="c1"># Validate journalist is creating for themselves</span>
+        <span class="k">if</span> <span class="n">user</span> <span class="ow">and</span> <span class="n">user</span><span class="o">.</span><span class="n">is_journalist</span> <span class="ow">and</span> <span class="n">author</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">author</span> <span class="o">!=</span> <span class="n">user</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span>
+                    <span class="s2">&quot;Journalists can only create articles for themselves.&quot;</span>
+                <span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">data</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NewsletterSerializer">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.NewsletterSerializer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NewsletterSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Serializer for Newsletter model.</span>
+<span class="sd">    </span>
+<span class="sd">    Includes articles and author information.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+    <span class="n">author_details</span> <span class="o">=</span> <span class="n">UserSerializer</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">articles_summary</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">SerializerMethodField</span><span class="p">()</span>
+    <span class="n">article_count</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">IntegerField</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s1">&#39;get_article_count&#39;</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    
+<div class="viewcode-block" id="NewsletterSerializer.Meta">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.NewsletterSerializer.Meta">[docs]</a>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Newsletter</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;title&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span><span class="p">,</span> <span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="s1">&#39;author_details&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;articles&#39;</span><span class="p">,</span> <span class="s1">&#39;articles_summary&#39;</span><span class="p">,</span> <span class="s1">&#39;article_count&#39;</span><span class="p">,</span>
+            <span class="s1">&#39;created_at&#39;</span><span class="p">,</span> <span class="s1">&#39;updated_at&#39;</span>
+        <span class="p">]</span>
+        <span class="n">read_only_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="s1">&#39;created_at&#39;</span><span class="p">,</span> <span class="s1">&#39;updated_at&#39;</span><span class="p">]</span></div>
+
+    
+<div class="viewcode-block" id="NewsletterSerializer.get_articles_summary">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.NewsletterSerializer.get_articles_summary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_articles_summary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get summary information for articles in the newsletter.&quot;&quot;&quot;</span>
+        <span class="c1"># Only show approved articles to readers</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;request&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">request</span> <span class="ow">and</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">is_reader</span><span class="p">:</span>
+            <span class="n">articles</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">get_approved_articles</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">articles</span> <span class="o">=</span> <span class="n">obj</span><span class="o">.</span><span class="n">articles</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+        
+        <span class="k">return</span> <span class="n">ArticleListSerializer</span><span class="p">(</span><span class="n">articles</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">context</span><span class="p">)</span><span class="o">.</span><span class="n">data</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="NewsletterCreateSerializer">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.NewsletterCreateSerializer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NewsletterCreateSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Serializer for creating newsletters.</span>
+<span class="sd">    </span>
+<span class="sd">    Used by journalists to create new newsletters.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+<div class="viewcode-block" id="NewsletterCreateSerializer.Meta">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.NewsletterCreateSerializer.Meta">[docs]</a>
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Newsletter</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;title&#39;</span><span class="p">,</span> <span class="s1">&#39;description&#39;</span><span class="p">,</span> <span class="s1">&#39;author&#39;</span><span class="p">,</span> <span class="s1">&#39;articles&#39;</span><span class="p">]</span></div>
+
+    
+<div class="viewcode-block" id="NewsletterCreateSerializer.validate_author">
+<a class="viewcode-back" href="../../modules/serializers.html#news.serializers.NewsletterCreateSerializer.validate_author">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_author</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Validate that the author is a journalist.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">request</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;request&#39;</span><span class="p">)</span>
+        <span class="n">user</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span> <span class="k">if</span> <span class="n">request</span> <span class="k">else</span> <span class="kc">None</span>
+        
+        <span class="c1"># Validate journalist is creating for themselves</span>
+        <span class="k">if</span> <span class="n">user</span> <span class="ow">and</span> <span class="n">user</span><span class="o">.</span><span class="n">is_journalist</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="o">!=</span> <span class="n">user</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span>
+                    <span class="s2">&quot;Journalists can only create newsletters for themselves.&quot;</span>
+                <span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">value</span></div>
+</div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Gabe Parsons.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

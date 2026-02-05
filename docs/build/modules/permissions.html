@@ -1,0 +1,657 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permissions &mdash; News App Project 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Signals" href="signals.html" />
+    <link rel="prev" title="Serializers" href="serializers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            News App Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Code Documentation:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="views.html">Web Views</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_views.html">RESTful API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serializers.html">Serializers</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Permissions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#news.permissions.CanApproveArticle"><code class="docutils literal notranslate"><span class="pre">CanApproveArticle</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.permissions.CanApproveArticle.has_object_permission"><code class="docutils literal notranslate"><span class="pre">CanApproveArticle.has_object_permission()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.permissions.CanApproveArticle.has_permission"><code class="docutils literal notranslate"><span class="pre">CanApproveArticle.has_permission()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.permissions.CanModifyArticle"><code class="docutils literal notranslate"><span class="pre">CanModifyArticle</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.permissions.CanModifyArticle.has_object_permission"><code class="docutils literal notranslate"><span class="pre">CanModifyArticle.has_object_permission()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.permissions.CanViewArticle"><code class="docutils literal notranslate"><span class="pre">CanViewArticle</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.permissions.CanViewArticle.has_object_permission"><code class="docutils literal notranslate"><span class="pre">CanViewArticle.has_object_permission()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.permissions.IsEditor"><code class="docutils literal notranslate"><span class="pre">IsEditor</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.permissions.IsEditor.has_permission"><code class="docutils literal notranslate"><span class="pre">IsEditor.has_permission()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.permissions.IsEditorOrJournalist"><code class="docutils literal notranslate"><span class="pre">IsEditorOrJournalist</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.permissions.IsEditorOrJournalist.has_permission"><code class="docutils literal notranslate"><span class="pre">IsEditorOrJournalist.has_permission()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.permissions.IsJournalist"><code class="docutils literal notranslate"><span class="pre">IsJournalist</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.permissions.IsJournalist.has_permission"><code class="docutils literal notranslate"><span class="pre">IsJournalist.has_permission()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.permissions.IsJournalistOrReadOnly"><code class="docutils literal notranslate"><span class="pre">IsJournalistOrReadOnly</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.permissions.IsJournalistOrReadOnly.has_permission"><code class="docutils literal notranslate"><span class="pre">IsJournalistOrReadOnly.has_permission()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.permissions.IsReader"><code class="docutils literal notranslate"><span class="pre">IsReader</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.permissions.IsReader.has_permission"><code class="docutils literal notranslate"><span class="pre">IsReader.has_permission()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#permission-classes">Permission Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#isauthororadmin">IsAuthorOrAdmin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#iseditororadmin">IsEditorOrAdmin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#isreaderonly">IsReaderOnly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#isowneroradmin">IsOwnerOrAdmin</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#permission-hierarchy">Permission Hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#permission-matrix">Permission Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#implementation-examples">Implementation Examples</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#viewset-with-multiple-permissions">ViewSet with Multiple Permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#custom-action-permissions">Custom Action Permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#combining-permissions">Combining Permissions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#error-handling">Error Handling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#permission-denied-response">Permission Denied Response</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#unauthenticated-response">Unauthenticated Response</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#testing-permissions">Testing Permissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#best-practices">Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="signals.html">Signals</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">News App Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Permissions</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/permissions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-news.permissions">
+<span id="permissions"></span><span id="permissions-label"></span><h1>Permissions<a class="headerlink" href="#module-news.permissions" title="Link to this heading"></a></h1>
+<p>Custom Permission Classes for News API</p>
+<p>This module defines Django REST Framework permission classes that implement
+role-based access control for the News Application API. Permissions are
+based on the CustomUser role field (READER, JOURNALIST, EDITOR).</p>
+<dl>
+<dt>Permission Classes:</dt><dd><dl class="simple">
+<dt>Role-Based Permissions:</dt><dd><p>IsEditor: Allows access only to users with Editor role
+IsJournalist: Allows access only to users with Journalist role
+IsReader: Allows access only to users with Reader role
+IsEditorOrJournalist: Allows access to Editors or Journalists</p>
+</dd>
+<dt>Object-Level Permissions:</dt><dd><p>CanModifyArticle: Author or Editor can modify article
+CanApproveArticle: Only Editors can approve articles
+CanViewArticle: Role-based viewing (readers see approved only)</p>
+</dd>
+<dt>Combined Permissions:</dt><dd><p>IsJournalistOrReadOnly: Journalists can write, others can read
+IsEditorOrReadOnly: Editors can write, others can read</p>
+</dd>
+</dl>
+</dd>
+<dt>Usage Example:</dt><dd><p># In ViewSet or APIView
+class ArticleViewSet(viewsets.ModelViewSet):</p>
+<blockquote>
+<div><p>permission_classes = [IsAuthenticated, CanModifyArticle]</p>
+</div></blockquote>
+<p># Multiple permissions (all must pass)
+permission_classes = [IsAuthenticated, IsJournalist, CanModifyArticle]</p>
+</dd>
+<dt>Permission Logic:</dt><dd><ul class="simple">
+<li><p>All permissions require authentication</p></li>
+<li><p>Role checks are performed against request.user.role</p></li>
+<li><p>Object permissions check ownership or role-based rules</p></li>
+<li><p>SAFE_METHODS (GET, HEAD, OPTIONS) typically allowed for read-only</p></li>
+</ul>
+</dd>
+<dt>Author:</dt><dd><p>Django News Application Team</p>
+</dd>
+<dt>Created:</dt><dd><p>February 2026</p>
+</dd>
+<dt>Dependencies:</dt><dd><ul class="simple">
+<li><p>Django REST Framework permissions.BasePermission</p></li>
+<li><p>news.models.CustomUser for role constants</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.permissions.CanApproveArticle">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">CanApproveArticle</span></span><a class="reference internal" href="../_modules/news/permissions.html#CanApproveArticle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.CanApproveArticle" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Permission class for article approval.</p>
+<p>Only editors can approve articles.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.permissions.CanApproveArticle.has_object_permission">
+<span class="sig-name descname"><span class="pre">has_object_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/permissions.html#CanApproveArticle.has_object_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.CanApproveArticle.has_object_permission" title="Link to this definition"></a></dt>
+<dd><p>Check if user can approve this specific article.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.permissions.CanApproveArticle.has_permission">
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/permissions.html#CanApproveArticle.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.CanApproveArticle.has_permission" title="Link to this definition"></a></dt>
+<dd><p>Check if user can approve articles.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.permissions.CanModifyArticle">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">CanModifyArticle</span></span><a class="reference internal" href="../_modules/news/permissions.html#CanModifyArticle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.CanModifyArticle" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Permission class for article modification.</p>
+<ul class="simple">
+<li><p>Editors can modify any article</p></li>
+<li><p>Journalists can only modify their own articles</p></li>
+<li><p>Readers cannot modify articles</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.permissions.CanModifyArticle.has_object_permission">
+<span class="sig-name descname"><span class="pre">has_object_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/permissions.html#CanModifyArticle.has_object_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.CanModifyArticle.has_object_permission" title="Link to this definition"></a></dt>
+<dd><p>Check if user can modify the article.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.permissions.CanViewArticle">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">CanViewArticle</span></span><a class="reference internal" href="../_modules/news/permissions.html#CanViewArticle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.CanViewArticle" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Permission class for viewing articles.</p>
+<ul class="simple">
+<li><p>Readers can only view approved articles</p></li>
+<li><p>Editors can view all articles</p></li>
+<li><p>Journalists can view their own articles (approved or not) and all approved articles</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.permissions.CanViewArticle.has_object_permission">
+<span class="sig-name descname"><span class="pre">has_object_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obj</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/permissions.html#CanViewArticle.has_object_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.CanViewArticle.has_object_permission" title="Link to this definition"></a></dt>
+<dd><p>Check if user can view this article.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.permissions.IsEditor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">IsEditor</span></span><a class="reference internal" href="../_modules/news/permissions.html#IsEditor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsEditor" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Permission class to check if user has Editor role.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.permissions.IsEditor.has_permission">
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/permissions.html#IsEditor.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsEditor.has_permission" title="Link to this definition"></a></dt>
+<dd><p>Check if user is an editor.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.permissions.IsEditorOrJournalist">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">IsEditorOrJournalist</span></span><a class="reference internal" href="../_modules/news/permissions.html#IsEditorOrJournalist"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsEditorOrJournalist" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Permission class to check if user has Editor or Journalist role.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.permissions.IsEditorOrJournalist.has_permission">
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/permissions.html#IsEditorOrJournalist.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsEditorOrJournalist.has_permission" title="Link to this definition"></a></dt>
+<dd><p>Check if user is an editor or journalist.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.permissions.IsJournalist">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">IsJournalist</span></span><a class="reference internal" href="../_modules/news/permissions.html#IsJournalist"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsJournalist" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Permission class to check if user has Journalist role.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.permissions.IsJournalist.has_permission">
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/permissions.html#IsJournalist.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsJournalist.has_permission" title="Link to this definition"></a></dt>
+<dd><p>Check if user is a journalist.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.permissions.IsJournalistOrReadOnly">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">IsJournalistOrReadOnly</span></span><a class="reference internal" href="../_modules/news/permissions.html#IsJournalistOrReadOnly"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsJournalistOrReadOnly" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Permission class that allows:
+- Journalists to create articles
+- Anyone authenticated to read</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.permissions.IsJournalistOrReadOnly.has_permission">
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/permissions.html#IsJournalistOrReadOnly.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsJournalistOrReadOnly.has_permission" title="Link to this definition"></a></dt>
+<dd><p>Check permissions based on request method.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.permissions.IsReader">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.permissions.</span></span><span class="sig-name descname"><span class="pre">IsReader</span></span><a class="reference internal" href="../_modules/news/permissions.html#IsReader"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsReader" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BasePermission</span></code></p>
+<p>Permission class to check if user has Reader role.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.permissions.IsReader.has_permission">
+<span class="sig-name descname"><span class="pre">has_permission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/permissions.html#IsReader.has_permission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.permissions.IsReader.has_permission" title="Link to this definition"></a></dt>
+<dd><p>Check if user is a reader.</p>
+</dd></dl>
+
+</dd></dl>
+
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The News App implements role-based access control (RBAC) using custom Django REST Framework
+permission classes. All API endpoints enforce permissions based on user roles.</p>
+</section>
+<section id="permission-classes">
+<h2>Permission Classes<a class="headerlink" href="#permission-classes" title="Link to this heading"></a></h2>
+<section id="isauthororadmin">
+<h3>IsAuthorOrAdmin<a class="headerlink" href="#isauthororadmin" title="Link to this heading"></a></h3>
+<p>Grants permission to users with Author or Admin roles.</p>
+<p><strong>Usage:</strong></p>
+<p>Applied to article creation and editing endpoints.</p>
+<p><strong>Logic:</strong></p>
+<ul class="simple">
+<li><p>Authenticated users only</p></li>
+<li><p>User role must be “Author” or “Admin”</p></li>
+<li><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if authorized, <code class="docutils literal notranslate"><span class="pre">False</span></code> otherwise</p></li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ArticleViewSet</span><span class="p">(</span><span class="n">viewsets</span><span class="o">.</span><span class="n">ModelViewSet</span><span class="p">):</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAuthorOrAdmin</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
+        <span class="c1"># Only Authors and Admins reach here</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+</section>
+<section id="iseditororadmin">
+<h3>IsEditorOrAdmin<a class="headerlink" href="#iseditororadmin" title="Link to this heading"></a></h3>
+<p>Grants permission to Editors and Admins.</p>
+<p><strong>Usage:</strong></p>
+<p>Applied to article approval and newsletter management.</p>
+<p><strong>Authorization:</strong></p>
+<ul class="simple">
+<li><p>Must be authenticated</p></li>
+<li><p>Role must be “Editor” or “Admin”</p></li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">NewsletterViewSet</span><span class="p">(</span><span class="n">viewsets</span><span class="o">.</span><span class="n">ModelViewSet</span><span class="p">):</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsEditorOrAdmin</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># Only Editors and Admins can modify newsletters</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+</section>
+<section id="isreaderonly">
+<h3>IsReaderOnly<a class="headerlink" href="#isreaderonly" title="Link to this heading"></a></h3>
+<p>Restricts access to Reader role only.</p>
+<p><strong>Usage:</strong></p>
+<p>Applied to newsletter subscription endpoints.</p>
+<p><strong>Validation:</strong></p>
+<ul class="simple">
+<li><p>User must be authenticated</p></li>
+<li><p>Role must be “Reader”</p></li>
+<li><p>Non-readers receive 403 Forbidden</p></li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@action</span><span class="p">(</span><span class="n">detail</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;post&#39;</span><span class="p">],</span> <span class="n">permission_classes</span><span class="o">=</span><span class="p">[</span><span class="n">IsReaderOnly</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">subscribe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="c1"># Only Readers can subscribe to newsletters</span>
+    <span class="n">newsletter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
+    <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">subscriptions</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">newsletter</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;subscribed&#39;</span><span class="p">})</span>
+</pre></div>
+</div>
+</section>
+<section id="isowneroradmin">
+<h3>IsOwnerOrAdmin<a class="headerlink" href="#isowneroradmin" title="Link to this heading"></a></h3>
+<p>Object-level permission for resource owners and admins.</p>
+<p><strong>Usage:</strong></p>
+<p>Applied to article editing/deletion (author can edit their own articles).</p>
+<p><strong>Authorization Logic:</strong></p>
+<ul class="simple">
+<li><p>Safe methods (GET, HEAD, OPTIONS): Always allowed</p></li>
+<li><p>Write methods (POST, PUT, PATCH, DELETE):</p>
+<ul>
+<li><p>Admin role: Always allowed</p></li>
+<li><p>Other roles: Only if user owns the object</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ArticleViewSet</span><span class="p">(</span><span class="n">viewsets</span><span class="o">.</span><span class="n">ModelViewSet</span><span class="p">):</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsOwnerOrAdmin</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># Article author or Admin can update</span>
+        <span class="n">article</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
+        <span class="c1"># Permission check happens automatically</span>
+        <span class="o">...</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="permission-hierarchy">
+<h2>Permission Hierarchy<a class="headerlink" href="#permission-hierarchy" title="Link to this heading"></a></h2>
+<p>Role hierarchy from highest to lowest privilege:</p>
+<ol class="arabic simple">
+<li><p><strong>Admin</strong></p>
+<ul class="simple">
+<li><p>Full system access</p></li>
+<li><p>Can perform all actions</p></li>
+<li><p>Bypasses most permission checks</p></li>
+</ul>
+</li>
+<li><p><strong>Editor</strong></p>
+<ul class="simple">
+<li><p>Approve/reject articles</p></li>
+<li><p>Manage newsletters</p></li>
+<li><p>Edit published content</p></li>
+</ul>
+</li>
+<li><p><strong>Author</strong></p>
+<ul class="simple">
+<li><p>Create articles</p></li>
+<li><p>Edit own articles</p></li>
+<li><p>Cannot approve own work</p></li>
+</ul>
+</li>
+<li><p><strong>Reader</strong></p>
+<ul class="simple">
+<li><p>View published content</p></li>
+<li><p>Subscribe to newsletters</p></li>
+<li><p>No write access to articles</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="permission-matrix">
+<h2>Permission Matrix<a class="headerlink" href="#permission-matrix" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Action</p></th>
+<th class="head"><p>Reader</p></th>
+<th class="head"><p>Author</p></th>
+<th class="head"><p>Editor</p></th>
+<th class="head"><p>Admin</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>View Articles</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>Create Article</p></td>
+<td><p>✗</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-even"><td><p>Edit Own Article</p></td>
+<td><p>✗</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>Edit Any Article</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-even"><td><p>Approve Article</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>Delete Article</p></td>
+<td><p>✗</p></td>
+<td><p>Own Only</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-even"><td><p>Subscribe Newsletter</p></td>
+<td><p>✓</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-odd"><td><p>Create Newsletter</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-even"><td><p>Manage Users</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+<td><p>✓</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="implementation-examples">
+<h2>Implementation Examples<a class="headerlink" href="#implementation-examples" title="Link to this heading"></a></h2>
+<section id="viewset-with-multiple-permissions">
+<h3>ViewSet with Multiple Permissions<a class="headerlink" href="#viewset-with-multiple-permissions" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ArticleViewSet</span><span class="p">(</span><span class="n">viewsets</span><span class="o">.</span><span class="n">ModelViewSet</span><span class="p">):</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Article</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">ArticleSerializer</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_permissions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">action</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;create&#39;</span><span class="p">,</span> <span class="s1">&#39;update&#39;</span><span class="p">,</span> <span class="s1">&#39;partial_update&#39;</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">IsAuthorOrAdmin</span><span class="p">()]</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">action</span> <span class="o">==</span> <span class="s1">&#39;destroy&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">IsOwnerOrAdmin</span><span class="p">()]</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">permissions</span><span class="o">.</span><span class="n">IsAuthenticatedOrReadOnly</span><span class="p">()]</span>
+</pre></div>
+</div>
+</section>
+<section id="custom-action-permissions">
+<h3>Custom Action Permissions<a class="headerlink" href="#custom-action-permissions" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">NewsletterViewSet</span><span class="p">(</span><span class="n">viewsets</span><span class="o">.</span><span class="n">ModelViewSet</span><span class="p">):</span>
+
+    <span class="nd">@action</span><span class="p">(</span><span class="n">detail</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;post&#39;</span><span class="p">],</span>
+            <span class="n">permission_classes</span><span class="o">=</span><span class="p">[</span><span class="n">IsReaderOnly</span><span class="p">])</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">subscribe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">newsletter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
+        <span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="o">.</span><span class="n">subscriptions</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">newsletter</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;subscribed&#39;</span><span class="p">})</span>
+
+    <span class="nd">@action</span><span class="p">(</span><span class="n">detail</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;post&#39;</span><span class="p">],</span>
+            <span class="n">permission_classes</span><span class="o">=</span><span class="p">[</span><span class="n">IsEditorOrAdmin</span><span class="p">])</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">pk</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">newsletter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_object</span><span class="p">()</span>
+        <span class="n">newsletter</span><span class="o">.</span><span class="n">is_published</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">newsletter</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;published&#39;</span><span class="p">})</span>
+</pre></div>
+</div>
+</section>
+<section id="combining-permissions">
+<h3>Combining Permissions<a class="headerlink" href="#combining-permissions" title="Link to this heading"></a></h3>
+<p>Use multiple permission classes for complex requirements:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.permissions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IsAuthenticated</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ArticleViewSet</span><span class="p">(</span><span class="n">viewsets</span><span class="o">.</span><span class="n">ModelViewSet</span><span class="p">):</span>
+    <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAuthenticated</span><span class="p">,</span> <span class="n">IsAuthorOrAdmin</span><span class="p">]</span>
+
+    <span class="c1"># User must be both authenticated AND an author/admin</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="error-handling">
+<h2>Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h2>
+<section id="permission-denied-response">
+<h3>Permission Denied Response<a class="headerlink" href="#permission-denied-response" title="Link to this heading"></a></h3>
+<p>When permission check fails, DRF returns:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;detail&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;You do not have permission to perform this action.&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>HTTP Status: <code class="docutils literal notranslate"><span class="pre">403</span> <span class="pre">Forbidden</span></code></p>
+</section>
+<section id="unauthenticated-response">
+<h3>Unauthenticated Response<a class="headerlink" href="#unauthenticated-response" title="Link to this heading"></a></h3>
+<p>When authentication is required but not provided:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;detail&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Authentication credentials were not provided.&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>HTTP Status: <code class="docutils literal notranslate"><span class="pre">401</span> <span class="pre">Unauthorized</span></code></p>
+</section>
+</section>
+<section id="testing-permissions">
+<h2>Testing Permissions<a class="headerlink" href="#testing-permissions" title="Link to this heading"></a></h2>
+<p>Example test cases:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_author_can_create_article</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">author_user</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s1">&#39;/api/articles/&#39;</span><span class="p">,</span> <span class="p">{</span>
+        <span class="s1">&#39;title&#39;</span><span class="p">:</span> <span class="s1">&#39;Test Article&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;content&#39;</span><span class="p">:</span> <span class="s1">&#39;Test content...&#39;</span>
+    <span class="p">})</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">201</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_reader_cannot_create_article</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">force_authenticate</span><span class="p">(</span><span class="n">user</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">reader_user</span><span class="p">)</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s1">&#39;/api/articles/&#39;</span><span class="p">,</span> <span class="p">{</span>
+        <span class="s1">&#39;title&#39;</span><span class="p">:</span> <span class="s1">&#39;Test Article&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;content&#39;</span><span class="p">:</span> <span class="s1">&#39;Test content...&#39;</span>
+    <span class="p">})</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">403</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="best-practices">
+<h2>Best Practices<a class="headerlink" href="#best-practices" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Always specify permissions</strong> - Never leave endpoints without permission classes</p></li>
+<li><p><strong>Use least privilege</strong> - Grant minimum necessary permissions</p></li>
+<li><p><strong>Test all roles</strong> - Verify each role’s access is correct</p></li>
+<li><p><strong>Object-level checks</strong> - Use <code class="docutils literal notranslate"><span class="pre">IsOwnerOrAdmin</span></code> for resource ownership</p></li>
+<li><p><strong>Fail securely</strong> - Default to denying access when in doubt</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="serializers.html" class="btn btn-neutral float-left" title="Serializers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="signals.html" class="btn btn-neutral float-right" title="Signals" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Gabe Parsons.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

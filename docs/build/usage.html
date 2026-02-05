@@ -1,0 +1,348 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usage Guide &mdash; News App Project 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Data Models" href="modules/models.html" />
+    <link rel="prev" title="Installation Guide" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            News App Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#user-roles">User Roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#web-interface">Web Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#landing-page">Landing Page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#registration">Registration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#article-management">Article Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#newsletter-management">Newsletter Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#api-usage">API Usage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#authentication">Authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#list-articles">List Articles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-article">Create Article</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#update-article">Update Article</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#delete-article">Delete Article</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#list-newsletters">List Newsletters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#admin-panel">Admin Panel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#common-tasks">Common Tasks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#change-user-role">Change User Role</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#approve-pending-article">Approve Pending Article</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-sample-data">Create Sample Data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Code Documentation:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules/models.html">Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/views.html">Web Views</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/api_views.html">RESTful API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/serializers.html">Serializers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/permissions.html">Permissions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/signals.html">Signals</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">News App Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Usage Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/usage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="usage-guide">
+<h1>Usage Guide<a class="headerlink" href="#usage-guide" title="Link to this heading"></a></h1>
+<section id="user-roles">
+<h2>User Roles<a class="headerlink" href="#user-roles" title="Link to this heading"></a></h2>
+<p>The News App has four distinct user roles:</p>
+<dl class="simple">
+<dt><strong>Admin</strong></dt><dd><p>Full system access including user management, article approval, and system configuration.</p>
+</dd>
+<dt><strong>Author</strong></dt><dd><p>Can create and edit articles. Articles require editor approval before publication.</p>
+</dd>
+<dt><strong>Editor</strong></dt><dd><p>Can review, edit, and approve articles for publication. Manages content quality.</p>
+</dd>
+<dt><strong>Reader</strong></dt><dd><p>Can view published articles and subscribe to newsletters.</p>
+</dd>
+</dl>
+</section>
+<section id="web-interface">
+<h2>Web Interface<a class="headerlink" href="#web-interface" title="Link to this heading"></a></h2>
+<section id="landing-page">
+<h3>Landing Page<a class="headerlink" href="#landing-page" title="Link to this heading"></a></h3>
+<p>Visit <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/</span></code> to access the public landing page showing:</p>
+<ul class="simple">
+<li><p>Latest published articles</p></li>
+<li><p>Featured newsletters</p></li>
+<li><p>Login/Register links</p></li>
+</ul>
+</section>
+<section id="registration">
+<h3>Registration<a class="headerlink" href="#registration" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Click “Register” on the landing page</p></li>
+<li><p>Fill in username, email, and password</p></li>
+<li><p>Select your role (Reader, Author, or Editor)</p></li>
+<li><p>New users start in “Reader” role by default</p></li>
+<li><p>Admins can upgrade roles via Django admin panel</p></li>
+</ol>
+</section>
+<section id="article-management">
+<h3>Article Management<a class="headerlink" href="#article-management" title="Link to this heading"></a></h3>
+<p><strong>Creating Articles</strong> (Authors)</p>
+<ol class="arabic simple">
+<li><p>Log in as Author</p></li>
+<li><p>Navigate to “Create Article”</p></li>
+<li><p>Fill in:</p>
+<ul class="simple">
+<li><p>Title</p></li>
+<li><p>Content</p></li>
+<li><p>Publisher (optional)</p></li>
+<li><p>Featured newsletter (optional)</p></li>
+</ul>
+</li>
+<li><p>Submit for editor review</p></li>
+</ol>
+<p><strong>Approving Articles</strong> (Editors)</p>
+<ol class="arabic simple">
+<li><p>Log in as Editor</p></li>
+<li><p>View “Pending Articles”</p></li>
+<li><p>Review article content</p></li>
+<li><p>Click “Approve” to publish or edit/reject</p></li>
+</ol>
+<p><strong>Viewing Articles</strong> (All users)</p>
+<ul class="simple">
+<li><p>Public articles visible at <code class="docutils literal notranslate"><span class="pre">/articles/</span></code></p></li>
+<li><p>Click article title for full content</p></li>
+<li><p>Readers can subscribe to newsletters</p></li>
+</ul>
+</section>
+<section id="newsletter-management">
+<h3>Newsletter Management<a class="headerlink" href="#newsletter-management" title="Link to this heading"></a></h3>
+<p><strong>Creating Newsletters</strong> (Editors/Admins)</p>
+<ol class="arabic simple">
+<li><p>Access Django admin panel at <code class="docutils literal notranslate"><span class="pre">/admin/</span></code></p></li>
+<li><p>Navigate to “Newsletters”</p></li>
+<li><p>Add new newsletter with:</p>
+<ul class="simple">
+<li><p>Name</p></li>
+<li><p>Description</p></li>
+<li><p>Publication frequency</p></li>
+</ul>
+</li>
+<li><p>Assign featured articles</p></li>
+</ol>
+<p><strong>Subscribing</strong> (Readers)</p>
+<ol class="arabic simple">
+<li><p>View newsletter list at <code class="docutils literal notranslate"><span class="pre">/newsletters/</span></code></p></li>
+<li><p>Click “Subscribe” on desired newsletter</p></li>
+<li><p>Unsubscribe anytime from newsletter detail page</p></li>
+</ol>
+</section>
+</section>
+<section id="api-usage">
+<h2>API Usage<a class="headerlink" href="#api-usage" title="Link to this heading"></a></h2>
+<section id="authentication">
+<h3>Authentication<a class="headerlink" href="#authentication" title="Link to this heading"></a></h3>
+<p>Obtain JWT token:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8000/api/token/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;username&quot;: &quot;your_username&quot;, &quot;password&quot;: &quot;your_password&quot;}&#39;</span>
+</pre></div>
+</div>
+<p>Response:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;access&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eyJ0eXAiOiJKV1QiLC...&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;refresh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;eyJ0eXAiOiJKV1QiLC...&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="list-articles">
+<h3>List Articles<a class="headerlink" href="#list-articles" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:8000/api/articles/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer &lt;access_token&gt;&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="create-article">
+<h3>Create Article<a class="headerlink" href="#create-article" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8000/api/articles/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer &lt;access_token&gt;&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
+<span class="s1">    &quot;title&quot;: &quot;New Article&quot;,</span>
+<span class="s1">    &quot;content&quot;: &quot;Article content here...&quot;,</span>
+<span class="s1">    &quot;publisher&quot;: 1</span>
+<span class="s1">  }&#39;</span>
+</pre></div>
+</div>
+</section>
+<section id="update-article">
+<h3>Update Article<a class="headerlink" href="#update-article" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>PATCH<span class="w"> </span>http://127.0.0.1:8000/api/articles/1/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer &lt;access_token&gt;&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;title&quot;: &quot;Updated Title&quot;}&#39;</span>
+</pre></div>
+</div>
+</section>
+<section id="delete-article">
+<h3>Delete Article<a class="headerlink" href="#delete-article" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>http://127.0.0.1:8000/api/articles/1/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer &lt;access_token&gt;&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="list-newsletters">
+<h3>List Newsletters<a class="headerlink" href="#list-newsletters" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:8000/api/newsletters/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer &lt;access_token&gt;&quot;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="admin-panel">
+<h2>Admin Panel<a class="headerlink" href="#admin-panel" title="Link to this heading"></a></h2>
+<p>Access the Django admin interface at <code class="docutils literal notranslate"><span class="pre">/admin/</span></code> to manage:</p>
+<ul class="simple">
+<li><p>Users and permissions</p></li>
+<li><p>Articles and newsletters</p></li>
+<li><p>Publishers</p></li>
+<li><p>User groups</p></li>
+</ul>
+</section>
+<section id="common-tasks">
+<h2>Common Tasks<a class="headerlink" href="#common-tasks" title="Link to this heading"></a></h2>
+<section id="change-user-role">
+<h3>Change User Role<a class="headerlink" href="#change-user-role" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Log in to admin panel</p></li>
+<li><p>Navigate to “Users”</p></li>
+<li><p>Select user to modify</p></li>
+<li><p>Add user to appropriate group:</p>
+<ul class="simple">
+<li><p>admin_group</p></li>
+<li><p>author_group</p></li>
+<li><p>editor_group</p></li>
+<li><p>reader_group</p></li>
+</ul>
+</li>
+<li><p>Save changes</p></li>
+</ol>
+</section>
+<section id="approve-pending-article">
+<h3>Approve Pending Article<a class="headerlink" href="#approve-pending-article" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>View pending articles list</p></li>
+<li><p>Click article to review</p></li>
+<li><p>Use “Approve” button to publish</p></li>
+<li><p>Author receives email notification</p></li>
+</ol>
+</section>
+<section id="create-sample-data">
+<h3>Create Sample Data<a class="headerlink" href="#create-sample-data" title="Link to this heading"></a></h3>
+<p>Use the included script:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>create_sample_data.py
+</pre></div>
+</div>
+<p>This creates:</p>
+<ul class="simple">
+<li><p>Sample publishers</p></li>
+<li><p>Test articles</p></li>
+<li><p>Demo newsletters</p></li>
+<li><p>Sample users for each role</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="modules/models.html" class="btn btn-neutral float-right" title="Data Models" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Gabe Parsons.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

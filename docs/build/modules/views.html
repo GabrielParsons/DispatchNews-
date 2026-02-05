@@ -1,0 +1,1458 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Views &mdash; News App Project 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="RESTful API" href="api_views.html" />
+    <link rel="prev" title="Data Models" href="models.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            News App Project
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Code Documentation:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="models.html">Data Models</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Web Views</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.ArticleCreateForm"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.ArticleCreateForm.title"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.title</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.ArticleCreateForm.content"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.content</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.ArticleCreateForm.publisher"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.publisher</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.ArticleCreateForm.Meta"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.Meta</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.ArticleCreateForm.Meta.fields"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.Meta.fields</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.ArticleCreateForm.Meta.help_texts"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.Meta.help_texts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.ArticleCreateForm.Meta.model"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.Meta.model</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.ArticleCreateForm.Meta.widgets"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.Meta.widgets</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.ArticleCreateForm.base_fields"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.base_fields</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.ArticleCreateForm.declared_fields"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.declared_fields</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.ArticleCreateForm.media"><code class="docutils literal notranslate"><span class="pre">ArticleCreateForm.media</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.NewsletterCreateForm"><code class="docutils literal notranslate"><span class="pre">NewsletterCreateForm</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.NewsletterCreateForm.Meta"><code class="docutils literal notranslate"><span class="pre">NewsletterCreateForm.Meta</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.NewsletterCreateForm.Meta.fields"><code class="docutils literal notranslate"><span class="pre">NewsletterCreateForm.Meta.fields</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.NewsletterCreateForm.Meta.help_texts"><code class="docutils literal notranslate"><span class="pre">NewsletterCreateForm.Meta.help_texts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.NewsletterCreateForm.Meta.model"><code class="docutils literal notranslate"><span class="pre">NewsletterCreateForm.Meta.model</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.NewsletterCreateForm.Meta.widgets"><code class="docutils literal notranslate"><span class="pre">NewsletterCreateForm.Meta.widgets</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.NewsletterCreateForm.base_fields"><code class="docutils literal notranslate"><span class="pre">NewsletterCreateForm.base_fields</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.NewsletterCreateForm.declared_fields"><code class="docutils literal notranslate"><span class="pre">NewsletterCreateForm.declared_fields</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.NewsletterCreateForm.media"><code class="docutils literal notranslate"><span class="pre">NewsletterCreateForm.media</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.PublisherCreateForm"><code class="docutils literal notranslate"><span class="pre">PublisherCreateForm</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.PublisherCreateForm.Meta"><code class="docutils literal notranslate"><span class="pre">PublisherCreateForm.Meta</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.PublisherCreateForm.Meta.fields"><code class="docutils literal notranslate"><span class="pre">PublisherCreateForm.Meta.fields</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.PublisherCreateForm.Meta.help_texts"><code class="docutils literal notranslate"><span class="pre">PublisherCreateForm.Meta.help_texts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.PublisherCreateForm.Meta.model"><code class="docutils literal notranslate"><span class="pre">PublisherCreateForm.Meta.model</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.PublisherCreateForm.Meta.widgets"><code class="docutils literal notranslate"><span class="pre">PublisherCreateForm.Meta.widgets</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.PublisherCreateForm.base_fields"><code class="docutils literal notranslate"><span class="pre">PublisherCreateForm.base_fields</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.PublisherCreateForm.declared_fields"><code class="docutils literal notranslate"><span class="pre">PublisherCreateForm.declared_fields</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.PublisherCreateForm.media"><code class="docutils literal notranslate"><span class="pre">PublisherCreateForm.media</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.UserRegistrationForm"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.UserRegistrationForm.Meta"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.Meta</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.UserRegistrationForm.Meta.fields"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.Meta.fields</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.UserRegistrationForm.Meta.help_texts"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.Meta.help_texts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.UserRegistrationForm.Meta.model"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.Meta.model</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#news.views.UserRegistrationForm.Meta.widgets"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.Meta.widgets</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.UserRegistrationForm.base_fields"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.base_fields</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.UserRegistrationForm.clean_password_confirm"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.clean_password_confirm()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.UserRegistrationForm.declared_fields"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.declared_fields</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.UserRegistrationForm.media"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.media</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#news.views.UserRegistrationForm.save"><code class="docutils literal notranslate"><span class="pre">UserRegistrationForm.save()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.access_denied"><code class="docutils literal notranslate"><span class="pre">access_denied()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.approve_article"><code class="docutils literal notranslate"><span class="pre">approve_article()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.article_detail"><code class="docutils literal notranslate"><span class="pre">article_detail()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.article_list"><code class="docutils literal notranslate"><span class="pre">article_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.browse_subscriptions"><code class="docutils literal notranslate"><span class="pre">browse_subscriptions()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.create_article"><code class="docutils literal notranslate"><span class="pre">create_article()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.create_newsletter"><code class="docutils literal notranslate"><span class="pre">create_newsletter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.create_publisher"><code class="docutils literal notranslate"><span class="pre">create_publisher()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.dashboard"><code class="docutils literal notranslate"><span class="pre">dashboard()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.delete_article"><code class="docutils literal notranslate"><span class="pre">delete_article()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.delete_newsletter"><code class="docutils literal notranslate"><span class="pre">delete_newsletter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.is_editor"><code class="docutils literal notranslate"><span class="pre">is_editor()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.is_editor_or_journalist"><code class="docutils literal notranslate"><span class="pre">is_editor_or_journalist()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.is_journalist"><code class="docutils literal notranslate"><span class="pre">is_journalist()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.landing"><code class="docutils literal notranslate"><span class="pre">landing()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.logout_view"><code class="docutils literal notranslate"><span class="pre">logout_view()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.newsletter_detail"><code class="docutils literal notranslate"><span class="pre">newsletter_detail()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.newsletter_list"><code class="docutils literal notranslate"><span class="pre">newsletter_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.pending_articles"><code class="docutils literal notranslate"><span class="pre">pending_articles()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.publisher_list"><code class="docutils literal notranslate"><span class="pre">publisher_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.register"><code class="docutils literal notranslate"><span class="pre">register()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.reject_article"><code class="docutils literal notranslate"><span class="pre">reject_article()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.toggle_journalist_subscription"><code class="docutils literal notranslate"><span class="pre">toggle_journalist_subscription()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.toggle_publisher_membership"><code class="docutils literal notranslate"><span class="pre">toggle_publisher_membership()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.toggle_publisher_subscription"><code class="docutils literal notranslate"><span class="pre">toggle_publisher_subscription()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.update_article"><code class="docutils literal notranslate"><span class="pre">update_article()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#news.views.update_newsletter"><code class="docutils literal notranslate"><span class="pre">update_newsletter()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#public-views">Public Views</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#landing-page">Landing Page</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#article-list">Article List</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">article_list()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#article-detail">Article Detail</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">article_detail()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#authentication-views">Authentication Views</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#user-registration">User Registration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">register()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#dashboard">Dashboard</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">dashboard()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#article-management">Article Management</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#create-article">Create Article</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">create_article()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#update-article">Update Article</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">update_article()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#delete-article">Delete Article</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">delete_article()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#approve-article">Approve Article</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">approve_article()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#pending-articles">Pending Articles</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">pending_articles()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#newsletter-views">Newsletter Views</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#newsletter-list">Newsletter List</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">newsletter_list()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#newsletter-detail">Newsletter Detail</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">newsletter_detail()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#subscribe-unsubscribe">Subscribe/Unsubscribe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#update-newsletter">Update Newsletter</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">update_newsletter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#delete-newsletter">Delete Newsletter</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">delete_newsletter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#access-control">Access Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">access_denied()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#forms">Forms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#articlecreateform">ArticleCreateForm</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#permission-decorators">Permission Decorators</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_views.html">RESTful API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serializers.html">Serializers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="permissions.html">Permissions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signals.html">Signals</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">News App Project</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Web Views</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/modules/views.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-news.views">
+<span id="web-views"></span><span id="views-label"></span><h1>Web Views<a class="headerlink" href="#module-news.views" title="Link to this heading"></a></h1>
+<p>Views for News Application</p>
+<p>This module contains view functions and form classes for the News Application.
+It handles all user-facing pages including article management, newsletters,
+publisher management, and subscription features.</p>
+<dl class="simple">
+<dt>Module Components:</dt><dd><dl class="simple">
+<dt>Forms:</dt><dd><ul class="simple">
+<li><p>ArticleCreateForm: Form for creating/editing articles</p></li>
+<li><p>NewsletterCreateForm: Form for creating/editing newsletters</p></li>
+<li><p>PublisherCreateForm: Form for creating publishers</p></li>
+<li><p>UserRegistrationForm: User registration with role selection</p></li>
+</ul>
+</dd>
+<dt>Views:</dt><dd><dl class="simple">
+<dt>Public Views:</dt><dd><ul class="simple">
+<li><p>landing: Homepage with featured content</p></li>
+<li><p>register: User registration</p></li>
+</ul>
+</dd>
+<dt>Article Views:</dt><dd><ul class="simple">
+<li><p>article_list: Browse all approved articles</p></li>
+<li><p>article_detail: View individual article</p></li>
+<li><p>create_article: Create new article (journalists)</p></li>
+<li><p>update_article: Edit existing article (author only)</p></li>
+<li><p>delete_article: Delete article (author only)</p></li>
+</ul>
+</dd>
+<dt>Approval Views (Editors):</dt><dd><ul class="simple">
+<li><p>pending_articles: List articles awaiting approval</p></li>
+<li><p>approve_article: Approve an article for publication</p></li>
+<li><p>reject_article: Reject/delete an article</p></li>
+</ul>
+</dd>
+<dt>Newsletter Views:</dt><dd><ul class="simple">
+<li><p>newsletter_list: Browse all newsletters</p></li>
+<li><p>newsletter_detail: View individual newsletter</p></li>
+<li><p>create_newsletter: Create new newsletter (journalists)</p></li>
+<li><p>update_newsletter: Edit newsletter (author only)</p></li>
+<li><p>delete_newsletter: Delete newsletter (author only)</p></li>
+</ul>
+</dd>
+<dt>Publisher Views:</dt><dd><ul class="simple">
+<li><p>publisher_list: Browse all publishers</p></li>
+<li><p>create_publisher: Create new publisher (editors)</p></li>
+<li><p>toggle_publisher_membership: Join/leave publisher</p></li>
+</ul>
+</dd>
+<dt>Subscription Views (Readers):</dt><dd><ul class="simple">
+<li><p>browse_subscriptions: View available subscriptions</p></li>
+<li><p>toggle_publisher_subscription: Subscribe/unsubscribe to publisher</p></li>
+<li><p>toggle_journalist_subscription: Subscribe/unsubscribe to journalist</p></li>
+</ul>
+</dd>
+<dt>Utility Views:</dt><dd><ul class="simple">
+<li><p>dashboard: Role-specific user dashboard</p></li>
+<li><p>logout_view: Secure logout (POST only)</p></li>
+<li><p>access_denied: Permission denied page</p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Author:</dt><dd><p>Django News Application Team</p>
+</dd>
+<dt>Created:</dt><dd><p>February 2026</p>
+</dd>
+<dt>Dependencies:</dt><dd><ul class="simple">
+<li><p>Django 4.2.11</p></li>
+<li><p>news.models: CustomUser, Article, Newsletter, Publisher</p></li>
+<li><p>news.permissions: Role-based permission classes</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">ArticleCreateForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_id='id_%s'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_class=&lt;class</span> <span class="pre">'django.forms.utils.ErrorList'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_suffix=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">empty_permitted=False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_required_attribute=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer=None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#ArticleCreateForm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.ArticleCreateForm" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelForm</span></code></p>
+<p>Form for creating and editing articles.</p>
+<p>This form is used by journalists to create new articles or edit existing ones.
+The publisher field is optional, allowing for independent articles.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.title">
+<span class="sig-name descname"><span class="pre">title</span></span><a class="headerlink" href="#news.views.ArticleCreateForm.title" title="Link to this definition"></a></dt>
+<dd><p>Article title</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>CharField</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.content">
+<span class="sig-name descname"><span class="pre">content</span></span><a class="headerlink" href="#news.views.ArticleCreateForm.content" title="Link to this definition"></a></dt>
+<dd><p>Full article content</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>TextField</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.publisher">
+<span class="sig-name descname"><span class="pre">publisher</span></span><a class="headerlink" href="#news.views.ArticleCreateForm.publisher" title="Link to this definition"></a></dt>
+<dd><p>Optional publisher association</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ForeignKey</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="simple">
+<dt>Meta:</dt><dd><p>model: Article model
+fields: title, content, publisher</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The author field is automatically set in the view to the current user.
+Publisher selection is filtered to show only publishers the journalist
+has joined.</p>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.Meta">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="../_modules/news/views.html#ArticleCreateForm.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.ArticleCreateForm.Meta" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.Meta.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['title',</span> <span class="pre">'content',</span> <span class="pre">'publisher']</span></em><a class="headerlink" href="#news.views.ArticleCreateForm.Meta.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.Meta.help_texts">
+<span class="sig-name descname"><span class="pre">help_texts</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'content':</span> <span class="pre">'Write</span> <span class="pre">the</span> <span class="pre">full</span> <span class="pre">content</span> <span class="pre">of</span> <span class="pre">your</span> <span class="pre">article.',</span> <span class="pre">'publisher':</span> <span class="pre">'Optional:</span> <span class="pre">Select</span> <span class="pre">a</span> <span class="pre">publisher</span> <span class="pre">if</span> <span class="pre">writing</span> <span class="pre">for</span> <span class="pre">an</span> <span class="pre">organization.</span> <span class="pre">Leave</span> <span class="pre">blank</span> <span class="pre">for</span> <span class="pre">independent</span> <span class="pre">articles.',</span> <span class="pre">'title':</span> <span class="pre">'Enter</span> <span class="pre">a</span> <span class="pre">compelling</span> <span class="pre">title</span> <span class="pre">for</span> <span class="pre">your</span> <span class="pre">article.'}</span></em><a class="headerlink" href="#news.views.ArticleCreateForm.Meta.help_texts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.Meta.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.views.ArticleCreateForm.Meta.model" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="models.html#id61" title="news.models.Article"><code class="xref py py-class docutils literal notranslate"><span class="pre">Article</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.Meta.widgets">
+<span class="sig-name descname"><span class="pre">widgets</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'content':</span> <span class="pre">&lt;django.forms.widgets.Textarea</span> <span class="pre">object&gt;,</span> <span class="pre">'publisher':</span> <span class="pre">&lt;django.forms.widgets.Select</span> <span class="pre">object&gt;,</span> <span class="pre">'title':</span> <span class="pre">&lt;django.forms.widgets.TextInput</span> <span class="pre">object&gt;}</span></em><a class="headerlink" href="#news.views.ArticleCreateForm.Meta.widgets" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.base_fields">
+<span class="sig-name descname"><span class="pre">base_fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'content':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;,</span> <span class="pre">'publisher':</span> <span class="pre">&lt;django.forms.models.ModelChoiceField</span> <span class="pre">object&gt;,</span> <span class="pre">'title':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;}</span></em><a class="headerlink" href="#news.views.ArticleCreateForm.base_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.declared_fields">
+<span class="sig-name descname"><span class="pre">declared_fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#news.views.ArticleCreateForm.declared_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="news.views.ArticleCreateForm.media">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">media</span></span><a class="headerlink" href="#news.views.ArticleCreateForm.media" title="Link to this definition"></a></dt>
+<dd><p>Return all media required to render the widgets on this form.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.views.NewsletterCreateForm">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">NewsletterCreateForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#NewsletterCreateForm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.NewsletterCreateForm" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelForm</span></code></p>
+<p>Form for journalists to create newsletters.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.views.NewsletterCreateForm.Meta">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="../_modules/news/views.html#NewsletterCreateForm.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.NewsletterCreateForm.Meta" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.NewsletterCreateForm.Meta.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['title',</span> <span class="pre">'description',</span> <span class="pre">'articles']</span></em><a class="headerlink" href="#news.views.NewsletterCreateForm.Meta.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.NewsletterCreateForm.Meta.help_texts">
+<span class="sig-name descname"><span class="pre">help_texts</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'articles':</span> <span class="pre">'Select</span> <span class="pre">articles</span> <span class="pre">to</span> <span class="pre">include</span> <span class="pre">in</span> <span class="pre">this</span> <span class="pre">newsletter.',</span> <span class="pre">'description':</span> <span class="pre">'Provide</span> <span class="pre">a</span> <span class="pre">brief</span> <span class="pre">description</span> <span class="pre">of</span> <span class="pre">what</span> <span class="pre">this</span> <span class="pre">newsletter</span> <span class="pre">covers.',</span> <span class="pre">'title':</span> <span class="pre">'Enter</span> <span class="pre">a</span> <span class="pre">title</span> <span class="pre">for</span> <span class="pre">your</span> <span class="pre">newsletter.'}</span></em><a class="headerlink" href="#news.views.NewsletterCreateForm.Meta.help_texts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.NewsletterCreateForm.Meta.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.views.NewsletterCreateForm.Meta.model" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="models.html#id88" title="news.models.Newsletter"><code class="xref py py-class docutils literal notranslate"><span class="pre">Newsletter</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.NewsletterCreateForm.Meta.widgets">
+<span class="sig-name descname"><span class="pre">widgets</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'articles':</span> <span class="pre">&lt;django.forms.widgets.CheckboxSelectMultiple</span> <span class="pre">object&gt;,</span> <span class="pre">'description':</span> <span class="pre">&lt;django.forms.widgets.Textarea</span> <span class="pre">object&gt;,</span> <span class="pre">'title':</span> <span class="pre">&lt;django.forms.widgets.TextInput</span> <span class="pre">object&gt;}</span></em><a class="headerlink" href="#news.views.NewsletterCreateForm.Meta.widgets" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.NewsletterCreateForm.base_fields">
+<span class="sig-name descname"><span class="pre">base_fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'articles':</span> <span class="pre">&lt;django.forms.models.ModelMultipleChoiceField</span> <span class="pre">object&gt;,</span> <span class="pre">'description':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;,</span> <span class="pre">'title':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;}</span></em><a class="headerlink" href="#news.views.NewsletterCreateForm.base_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.NewsletterCreateForm.declared_fields">
+<span class="sig-name descname"><span class="pre">declared_fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#news.views.NewsletterCreateForm.declared_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="news.views.NewsletterCreateForm.media">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">media</span></span><a class="headerlink" href="#news.views.NewsletterCreateForm.media" title="Link to this definition"></a></dt>
+<dd><p>Return all media required to render the widgets on this form.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.views.PublisherCreateForm">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">PublisherCreateForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_id='id_%s'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_class=&lt;class</span> <span class="pre">'django.forms.utils.ErrorList'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_suffix=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">empty_permitted=False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_required_attribute=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer=None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#PublisherCreateForm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.PublisherCreateForm" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelForm</span></code></p>
+<p>Form for editors to create publishers.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.views.PublisherCreateForm.Meta">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="../_modules/news/views.html#PublisherCreateForm.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.PublisherCreateForm.Meta" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.PublisherCreateForm.Meta.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['name',</span> <span class="pre">'description',</span> <span class="pre">'website']</span></em><a class="headerlink" href="#news.views.PublisherCreateForm.Meta.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.PublisherCreateForm.Meta.help_texts">
+<span class="sig-name descname"><span class="pre">help_texts</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'description':</span> <span class="pre">'Provide</span> <span class="pre">a</span> <span class="pre">description</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">publisher.',</span> <span class="pre">'name':</span> <span class="pre">'Enter</span> <span class="pre">the</span> <span class="pre">name</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">publishing</span> <span class="pre">organization.',</span> <span class="pre">'website':</span> <span class="pre">'Publisher</span> <span class="pre">website</span> <span class="pre">URL</span> <span class="pre">(optional).'}</span></em><a class="headerlink" href="#news.views.PublisherCreateForm.Meta.help_texts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.PublisherCreateForm.Meta.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.views.PublisherCreateForm.Meta.model" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="models.html#id41" title="news.models.Publisher"><code class="xref py py-class docutils literal notranslate"><span class="pre">Publisher</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.PublisherCreateForm.Meta.widgets">
+<span class="sig-name descname"><span class="pre">widgets</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'description':</span> <span class="pre">&lt;django.forms.widgets.Textarea</span> <span class="pre">object&gt;,</span> <span class="pre">'name':</span> <span class="pre">&lt;django.forms.widgets.TextInput</span> <span class="pre">object&gt;,</span> <span class="pre">'website':</span> <span class="pre">&lt;django.forms.widgets.URLInput</span> <span class="pre">object&gt;}</span></em><a class="headerlink" href="#news.views.PublisherCreateForm.Meta.widgets" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.PublisherCreateForm.base_fields">
+<span class="sig-name descname"><span class="pre">base_fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'description':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;,</span> <span class="pre">'name':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;,</span> <span class="pre">'website':</span> <span class="pre">&lt;django.forms.fields.URLField</span> <span class="pre">object&gt;}</span></em><a class="headerlink" href="#news.views.PublisherCreateForm.base_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.PublisherCreateForm.declared_fields">
+<span class="sig-name descname"><span class="pre">declared_fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#news.views.PublisherCreateForm.declared_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="news.views.PublisherCreateForm.media">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">media</span></span><a class="headerlink" href="#news.views.PublisherCreateForm.media" title="Link to this definition"></a></dt>
+<dd><p>Return all media required to render the widgets on this form.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">UserRegistrationForm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_id='id_%s'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_class=&lt;class</span> <span class="pre">'django.forms.utils.ErrorList'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_suffix=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">empty_permitted=False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_required_attribute=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renderer=None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#UserRegistrationForm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.UserRegistrationForm" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelForm</span></code></p>
+<p>Form for user registration with role selection.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.Meta">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Meta</span></span><a class="reference internal" href="../_modules/news/views.html#UserRegistrationForm.Meta"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.UserRegistrationForm.Meta" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.Meta.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['username',</span> <span class="pre">'email',</span> <span class="pre">'first_name',</span> <span class="pre">'last_name',</span> <span class="pre">'role']</span></em><a class="headerlink" href="#news.views.UserRegistrationForm.Meta.fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.Meta.help_texts">
+<span class="sig-name descname"><span class="pre">help_texts</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'email':</span> <span class="pre">'Required.</span> <span class="pre">A</span> <span class="pre">valid</span> <span class="pre">email</span> <span class="pre">address.',</span> <span class="pre">'role':</span> <span class="pre">'Choose</span> <span class="pre">your</span> <span class="pre">role:</span> <span class="pre">Reader</span> <span class="pre">(view</span> <span class="pre">content),</span> <span class="pre">Journalist</span> <span class="pre">(create</span> <span class="pre">content),</span> <span class="pre">or</span> <span class="pre">Editor</span> <span class="pre">(approve</span> <span class="pre">content).',</span> <span class="pre">'username':</span> <span class="pre">'Required.</span> <span class="pre">150</span> <span class="pre">characters</span> <span class="pre">or</span> <span class="pre">fewer.</span> <span class="pre">Letters,</span> <span class="pre">digits</span> <span class="pre">and</span> <span class="pre">&#64;/./+/-/_</span> <span class="pre">only.'}</span></em><a class="headerlink" href="#news.views.UserRegistrationForm.Meta.help_texts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.Meta.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.views.UserRegistrationForm.Meta.model" title="Link to this definition"></a></dt>
+<dd><p>alias of <a class="reference internal" href="models.html#id0" title="news.models.CustomUser"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomUser</span></code></a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.Meta.widgets">
+<span class="sig-name descname"><span class="pre">widgets</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'email':</span> <span class="pre">&lt;django.forms.widgets.EmailInput</span> <span class="pre">object&gt;,</span> <span class="pre">'first_name':</span> <span class="pre">&lt;django.forms.widgets.TextInput</span> <span class="pre">object&gt;,</span> <span class="pre">'last_name':</span> <span class="pre">&lt;django.forms.widgets.TextInput</span> <span class="pre">object&gt;,</span> <span class="pre">'role':</span> <span class="pre">&lt;django.forms.widgets.Select</span> <span class="pre">object&gt;,</span> <span class="pre">'username':</span> <span class="pre">&lt;django.forms.widgets.TextInput</span> <span class="pre">object&gt;}</span></em><a class="headerlink" href="#news.views.UserRegistrationForm.Meta.widgets" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.base_fields">
+<span class="sig-name descname"><span class="pre">base_fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'email':</span> <span class="pre">&lt;django.forms.fields.EmailField</span> <span class="pre">object&gt;,</span> <span class="pre">'first_name':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;,</span> <span class="pre">'last_name':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;,</span> <span class="pre">'password':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;,</span> <span class="pre">'password_confirm':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;,</span> <span class="pre">'role':</span> <span class="pre">&lt;django.forms.fields.TypedChoiceField</span> <span class="pre">object&gt;,</span> <span class="pre">'username':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;}</span></em><a class="headerlink" href="#news.views.UserRegistrationForm.base_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.clean_password_confirm">
+<span class="sig-name descname"><span class="pre">clean_password_confirm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#UserRegistrationForm.clean_password_confirm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.UserRegistrationForm.clean_password_confirm" title="Link to this definition"></a></dt>
+<dd><p>Validate that passwords match.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.declared_fields">
+<span class="sig-name descname"><span class="pre">declared_fields</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'password':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;,</span> <span class="pre">'password_confirm':</span> <span class="pre">&lt;django.forms.fields.CharField</span> <span class="pre">object&gt;}</span></em><a class="headerlink" href="#news.views.UserRegistrationForm.declared_fields" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.media">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">media</span></span><a class="headerlink" href="#news.views.UserRegistrationForm.media" title="Link to this definition"></a></dt>
+<dd><p>Return all media required to render the widgets on this form.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="news.views.UserRegistrationForm.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">commit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#UserRegistrationForm.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.UserRegistrationForm.save" title="Link to this definition"></a></dt>
+<dd><p>Save user with hashed password.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.access_denied">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">access_denied</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#access_denied"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.access_denied" title="Link to this definition"></a></dt>
+<dd><p>Display access denied page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered access denied template</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.approve_article">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">approve_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#approve_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.approve_article" title="Link to this definition"></a></dt>
+<dd><p>Approve an article (editors only).</p>
+<p>This view handles the approval workflow:
+1. Validate user is an editor
+2. Update article approval status
+3. Trigger signals (email + Twitter post)
+4. Redirect with success message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>article_id</strong> – ID of the article to approve</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to pending articles or article detail</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.article_detail">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">article_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#article_detail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.article_detail" title="Link to this definition"></a></dt>
+<dd><p>Display detailed view of a single article.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>article_id</strong> – ID of the article to display</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with article details</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>PermissionDenied</strong> – If user doesn’t have permission to view the article</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.article_list">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">article_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#article_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.article_list" title="Link to this definition"></a></dt>
+<dd><p>Display list of articles based on user’s role.</p>
+<ul class="simple">
+<li><p>Readers: See only approved articles</p></li>
+<li><p>Editors: See all articles (for review)</p></li>
+<li><p>Journalists: See their own articles</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with article list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.browse_subscriptions">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">browse_subscriptions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#browse_subscriptions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.browse_subscriptions" title="Link to this definition"></a></dt>
+<dd><p>Browse available publishers and journalists for subscription (readers only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with available subscriptions</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.create_article">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">create_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#create_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.create_article" title="Link to this definition"></a></dt>
+<dd><p>Create a new article (journalists only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered article creation form or redirect to article detail on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.create_newsletter">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">create_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#create_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.create_newsletter" title="Link to this definition"></a></dt>
+<dd><p>Create a new newsletter (journalists only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered newsletter creation form or redirect to newsletter detail on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.create_publisher">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">create_publisher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#create_publisher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.create_publisher" title="Link to this definition"></a></dt>
+<dd><p>Create a new publisher (editors only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered publisher creation form or redirect on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.dashboard">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">dashboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#dashboard"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.dashboard" title="Link to this definition"></a></dt>
+<dd><p>Display user dashboard with role-specific content.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered dashboard template</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.delete_article">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">delete_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#delete_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.delete_article" title="Link to this definition"></a></dt>
+<dd><p>Delete an article (article author only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>article_id</strong> – ID of the article to delete</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to article list with success message</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.delete_newsletter">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">delete_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newsletter_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#delete_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.delete_newsletter" title="Link to this definition"></a></dt>
+<dd><p>Delete a newsletter (newsletter author only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>newsletter_id</strong> – ID of the newsletter to delete</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to newsletter list with success message</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.is_editor">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">is_editor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#is_editor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.is_editor" title="Link to this definition"></a></dt>
+<dd><p>Check if user has editor role.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user</strong> – CustomUser instance</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean indicating if user is an editor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.is_editor_or_journalist">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">is_editor_or_journalist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#is_editor_or_journalist"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.is_editor_or_journalist" title="Link to this definition"></a></dt>
+<dd><p>Check if user has editor or journalist role.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user</strong> – CustomUser instance</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean indicating if user is an editor or journalist</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.is_journalist">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">is_journalist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#is_journalist"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.is_journalist" title="Link to this definition"></a></dt>
+<dd><p>Check if user has journalist role.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user</strong> – CustomUser instance</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean indicating if user is a journalist</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.landing">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">landing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#landing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.landing" title="Link to this definition"></a></dt>
+<dd><p>Display landing page for non-authenticated users.
+Redirect authenticated users to their dashboard.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered landing page template or redirect to dashboard</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.logout_view">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">logout_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#logout_view"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.logout_view" title="Link to this definition"></a></dt>
+<dd><p>Handle user logout with POST request for security.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to landing page</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.newsletter_detail">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">newsletter_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newsletter_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#newsletter_detail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.newsletter_detail" title="Link to this definition"></a></dt>
+<dd><p>Display detailed view of a newsletter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>newsletter_id</strong> – ID of the newsletter to display</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with newsletter details</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.newsletter_list">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">newsletter_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#newsletter_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.newsletter_list" title="Link to this definition"></a></dt>
+<dd><p>Display list of newsletters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with newsletter list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.pending_articles">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">pending_articles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#pending_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.pending_articles" title="Link to this definition"></a></dt>
+<dd><p>Display list of articles pending approval.</p>
+<p>Only accessible by editors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with pending articles</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.publisher_list">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">publisher_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#publisher_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.publisher_list" title="Link to this definition"></a></dt>
+<dd><p>Display list of all publishers.
+Shows join/leave buttons for journalists and editors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with publisher list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.register">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.register" title="Link to this definition"></a></dt>
+<dd><p>Handle user registration with role selection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered registration form or redirect to dashboard on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.reject_article">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">reject_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#reject_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.reject_article" title="Link to this definition"></a></dt>
+<dd><p>Reject/delete an article (editors only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>article_id</strong> – ID of the article to reject</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to pending articles list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.toggle_journalist_subscription">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">toggle_journalist_subscription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">journalist_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#toggle_journalist_subscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.toggle_journalist_subscription" title="Link to this definition"></a></dt>
+<dd><p>Toggle subscription to a journalist (readers only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>journalist_id</strong> – ID of the journalist</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to previous page with success message</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.toggle_publisher_membership">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">toggle_publisher_membership</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">publisher_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#toggle_publisher_membership"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.toggle_publisher_membership" title="Link to this definition"></a></dt>
+<dd><p>Toggle membership (join/leave) for a publisher.
+Journalists join as journalists, editors join as editors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>publisher_id</strong> – ID of the publisher</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to publisher list with success message</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.toggle_publisher_subscription">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">toggle_publisher_subscription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">publisher_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#toggle_publisher_subscription"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.toggle_publisher_subscription" title="Link to this definition"></a></dt>
+<dd><p>Toggle subscription to a publisher (readers only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>publisher_id</strong> – ID of the publisher</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to previous page with success message</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.update_article">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">update_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#update_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.update_article" title="Link to this definition"></a></dt>
+<dd><p>Update an existing article (article author only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>article_id</strong> – ID of the article to update</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered article update form or redirect to article detail on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="news.views.update_newsletter">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">update_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newsletter_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#update_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.update_newsletter" title="Link to this definition"></a></dt>
+<dd><p>Update an existing newsletter (newsletter author only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>newsletter_id</strong> – ID of the newsletter to update</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered newsletter update form or redirect to newsletter detail on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<section id="public-views">
+<h2>Public Views<a class="headerlink" href="#public-views" title="Link to this heading"></a></h2>
+<section id="landing-page">
+<h3>Landing Page<a class="headerlink" href="#landing-page" title="Link to this heading"></a></h3>
+<p>The main entry point showing latest articles and featured newsletters.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/landing.html</span></code></p>
+<p><strong>Context:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">latest_articles</span></code>: Last 5 approved articles</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">newsletters</span></code>: All active newsletters</p></li>
+</ul>
+</section>
+<section id="article-list">
+<h3>Article List<a class="headerlink" href="#article-list" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">article_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#article_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd><p>Display list of articles based on user’s role.</p>
+<ul class="simple">
+<li><p>Readers: See only approved articles</p></li>
+<li><p>Editors: See all articles (for review)</p></li>
+<li><p>Journalists: See their own articles</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with article list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Display all approved articles.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/articles/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/article_list.html</span></code></p>
+<p><strong>Access:</strong> Public (all users)</p>
+</section>
+<section id="article-detail">
+<h3>Article Detail<a class="headerlink" href="#article-detail" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id1">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">article_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#article_detail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id1" title="Link to this definition"></a></dt>
+<dd><p>Display detailed view of a single article.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>article_id</strong> – ID of the article to display</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with article details</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>PermissionDenied</strong> – If user doesn’t have permission to view the article</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>View individual article with full content.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/articles/&lt;id&gt;/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/article_detail.html</span></code></p>
+<p><strong>Access:</strong> Public (all users)</p>
+</section>
+</section>
+<section id="authentication-views">
+<h2>Authentication Views<a class="headerlink" href="#authentication-views" title="Link to this heading"></a></h2>
+<section id="user-registration">
+<h3>User Registration<a class="headerlink" href="#user-registration" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id2">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd><p>Handle user registration with role selection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered registration form or redirect to dashboard on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>User self-registration with role selection.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/register/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/register.html</span></code></p>
+<p><strong>Form Fields:</strong></p>
+<ul class="simple">
+<li><p>Username</p></li>
+<li><p>Email</p></li>
+<li><p>Password</p></li>
+<li><p>Confirm Password</p></li>
+<li><p>Role (dropdown)</p></li>
+</ul>
+</section>
+<section id="dashboard">
+<h3>Dashboard<a class="headerlink" href="#dashboard" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id3">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">dashboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#dashboard"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd><p>Display user dashboard with role-specific content.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered dashboard template</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Role-specific user dashboard.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/dashboard/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/dashboard.html</span></code></p>
+<p><strong>Access:</strong> Authenticated users only</p>
+<p><strong>Context varies by role:</strong></p>
+<ul class="simple">
+<li><p><strong>Admin:</strong> System statistics, pending approvals</p></li>
+<li><p><strong>Author:</strong> User’s articles, creation link</p></li>
+<li><p><strong>Editor:</strong> Pending articles, approval queue</p></li>
+<li><p><strong>Reader:</strong> Subscribed newsletters, available subscriptions</p></li>
+</ul>
+</section>
+</section>
+<section id="article-management">
+<h2>Article Management<a class="headerlink" href="#article-management" title="Link to this heading"></a></h2>
+<section id="create-article">
+<h3>Create Article<a class="headerlink" href="#create-article" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id4">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">create_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#create_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd><p>Create a new article (journalists only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered article creation form or redirect to article detail on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Authors create new articles.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/articles/create/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/article_detail.html</span></code></p>
+<p><strong>Access:</strong> Authors and Admins only</p>
+<p><strong>Form:</strong> <code class="docutils literal notranslate"><span class="pre">ArticleCreateForm</span></code></p>
+</section>
+<section id="update-article">
+<h3>Update Article<a class="headerlink" href="#update-article" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id5">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">update_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#update_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd><p>Update an existing article (article author only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>article_id</strong> – ID of the article to update</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered article update form or redirect to article detail on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Edit existing article.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/articles/&lt;id&gt;/update/</span></code></p>
+<p><strong>Access:</strong> Article author or Admins</p>
+</section>
+<section id="delete-article">
+<h3>Delete Article<a class="headerlink" href="#delete-article" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id6">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">delete_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#delete_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd><p>Delete an article (article author only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>article_id</strong> – ID of the article to delete</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to article list with success message</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Remove article from system.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/articles/&lt;id&gt;/delete/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/article_confirm_delete.html</span></code></p>
+<p><strong>Access:</strong> Article author or Admins</p>
+</section>
+<section id="approve-article">
+<h3>Approve Article<a class="headerlink" href="#approve-article" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id7">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">approve_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">article_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#approve_article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd><p>Approve an article (editors only).</p>
+<p>This view handles the approval workflow:
+1. Validate user is an editor
+2. Update article approval status
+3. Trigger signals (email + Twitter post)
+4. Redirect with success message</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>article_id</strong> – ID of the article to approve</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to pending articles or article detail</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Editor approval workflow.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/articles/&lt;id&gt;/approve/</span></code></p>
+<p><strong>Access:</strong> Editors and Admins only</p>
+<p><strong>Actions:</strong></p>
+<ul class="simple">
+<li><p>Sets <code class="docutils literal notranslate"><span class="pre">is_approved=True</span></code></p></li>
+<li><p>Sends email notification to author</p></li>
+<li><p>Redirects to pending articles list</p></li>
+</ul>
+</section>
+<section id="pending-articles">
+<h3>Pending Articles<a class="headerlink" href="#pending-articles" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id8">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">pending_articles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#pending_articles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dd><p>Display list of articles pending approval.</p>
+<p>Only accessible by editors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with pending articles</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>List articles awaiting approval.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/pending/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/pending_articles.html</span></code></p>
+<p><strong>Access:</strong> Editors and Admins only</p>
+</section>
+</section>
+<section id="newsletter-views">
+<h2>Newsletter Views<a class="headerlink" href="#newsletter-views" title="Link to this heading"></a></h2>
+<section id="newsletter-list">
+<h3>Newsletter List<a class="headerlink" href="#newsletter-list" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id9">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">newsletter_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#newsletter_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dd><p>Display list of newsletters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with newsletter list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>All available newsletters.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/newsletters/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/newsletter_list.html</span></code></p>
+<p><strong>Access:</strong> All users</p>
+</section>
+<section id="newsletter-detail">
+<h3>Newsletter Detail<a class="headerlink" href="#newsletter-detail" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id10">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">newsletter_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newsletter_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#newsletter_detail"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dd><p>Display detailed view of a newsletter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>newsletter_id</strong> – ID of the newsletter to display</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered template with newsletter details</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Individual newsletter with featured articles and subscription option.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/newsletters/&lt;id&gt;/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/newsletter_detail.html</span></code></p>
+<p><strong>Context:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">newsletter</span></code>: Newsletter object</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">featured_articles</span></code>: Associated articles</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_subscribed</span></code>: Boolean for current user</p></li>
+</ul>
+</section>
+<section id="subscribe-unsubscribe">
+<h3>Subscribe/Unsubscribe<a class="headerlink" href="#subscribe-unsubscribe" title="Link to this heading"></a></h3>
+<p>Manage newsletter subscriptions.</p>
+<p><strong>URLs:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/newsletters/&lt;id&gt;/subscribe/</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/newsletters/&lt;id&gt;/unsubscribe/</span></code></p></li>
+</ul>
+<p><strong>Access:</strong> Readers only (enforced by role validation)</p>
+</section>
+<section id="update-newsletter">
+<h3>Update Newsletter<a class="headerlink" href="#update-newsletter" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id11">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">update_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newsletter_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#update_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dd><p>Update an existing newsletter (newsletter author only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>newsletter_id</strong> – ID of the newsletter to update</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered newsletter update form or redirect to newsletter detail on success</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Edit newsletter details.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/newsletters/&lt;id&gt;/update/</span></code></p>
+<p><strong>Access:</strong> Editors and Admins</p>
+</section>
+<section id="delete-newsletter">
+<h3>Delete Newsletter<a class="headerlink" href="#delete-newsletter" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id12">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">delete_newsletter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">newsletter_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#delete_newsletter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dd><p>Delete a newsletter (newsletter author only).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>request</strong> – HTTP request object</p></li>
+<li><p><strong>newsletter_id</strong> – ID of the newsletter to delete</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Redirect to newsletter list with success message</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Remove newsletter from system.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/newsletters/&lt;id&gt;/delete/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/newsletter_confirm_delete.html</span></code></p>
+<p><strong>Access:</strong> Editors and Admins</p>
+</section>
+<section id="access-control">
+<h3>Access Control<a class="headerlink" href="#access-control" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="id13">
+<span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">access_denied</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/news/views.html#access_denied"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dd><p>Display access denied page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – HTTP request object</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rendered access denied template</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>Error page for unauthorized access attempts.</p>
+<p><strong>URL:</strong> <code class="docutils literal notranslate"><span class="pre">/access-denied/</span></code></p>
+<p><strong>Template:</strong> <code class="docutils literal notranslate"><span class="pre">news/access_denied.html</span></code></p>
+</section>
+</section>
+<section id="forms">
+<h2>Forms<a class="headerlink" href="#forms" title="Link to this heading"></a></h2>
+<section id="articlecreateform">
+<h3>ArticleCreateForm<a class="headerlink" href="#articlecreateform" title="Link to this heading"></a></h3>
+<p>Custom ModelForm for article creation with:</p>
+<ul class="simple">
+<li><p>Title validation</p></li>
+<li><p>Content requirements</p></li>
+<li><p>Publisher selection</p></li>
+<li><p>Featured newsletter assignment</p></li>
+</ul>
+<p><strong>Fields:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">title</span></code> (CharField)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> (TextField)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">publisher</span></code> (ModelChoiceField)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">featured_in</span></code> (ModelChoiceField)</p></li>
+</ul>
+</section>
+</section>
+<section id="permission-decorators">
+<h2>Permission Decorators<a class="headerlink" href="#permission-decorators" title="Link to this heading"></a></h2>
+<p>Views use Django’s built-in decorators:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;login_required</span></code>: Ensures user authentication</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&#64;user_passes_test</span></code>: Role-based access control</p></li>
+</ul>
+<p>Custom test functions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">is_author_or_admin()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_editor_or_admin()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_reader()</span></code></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="models.html" class="btn btn-neutral float-left" title="Data Models" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api_views.html" class="btn btn-neutral float-right" title="RESTful API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Gabe Parsons.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
