@@ -209,7 +209,7 @@ def get_article_subscribers(article):
 
 def post_to_twitter(article):
     """
-    Post approved article to Twitter/X using the API with OAuth 1.0a.
+    Post approved article to Twitter/X using tweepy library.
     
     Creates a tweet with:
     - Article title
@@ -240,6 +240,9 @@ def post_to_twitter(article):
             logger.warning("Twitter API credentials are placeholder values. Skipping Twitter post.")
             return
         
+        # Import tweepy for Twitter API integration
+        import tweepy
+        
         # Prepare tweet content
         # Twitter allows 280 characters
         max_length = 250  # Leave room for URL if needed
@@ -259,48 +262,33 @@ def post_to_twitter(article):
             content_preview = article.content[:remaining_chars - 3] + "..."
             tweet_text += content_preview
         
-        # Twitter API v2 endpoint for creating tweets
-        url = "https://api.twitter.com/2/tweets"
-        
-        # Import OAuth1Session for proper authentication
-        from requests_oauthlib import OAuth1Session
-        
-        # Create OAuth1 session with consumer and access credentials
-        twitter = OAuth1Session(
-            settings.TWITTER_API_KEY,
-            client_secret=settings.TWITTER_API_SECRET,
-            resource_owner_key=settings.TWITTER_ACCESS_TOKEN,
-            resource_owner_secret=settings.TWITTER_ACCESS_TOKEN_SECRET,
+        # Authenticate with Twitter API v2 using tweepy
+        client = tweepy.Client(
+            consumer_key=settings.TWITTER_API_KEY,
+            consumer_secret=settings.TWITTER_API_SECRET,
+            access_token=settings.TWITTER_ACCESS_TOKEN,
+            access_token_secret=settings.TWITTER_ACCESS_TOKEN_SECRET
         )
         
-        # Prepare payload
-        payload = {
-            "text": tweet_text
-        }
-        
-        # Make POST request to Twitter API with OAuth 1.0a authentication
-        response = twitter.post(url, json=payload, timeout=10)
+        # Post tweet using tweepy's create_tweet method
+        response = client.create_tweet(text=tweet_text)
         
         # Check response
-        if response.status_code == 201:
-            logger.info(f"Successfully posted article '{article.title}' to Twitter")
-            tweet_data = response.json()
-            logger.debug(f"Twitter response: {tweet_data}")
+        if response.data:
+            tweet_id = response.data.get('id')
+            logger.info(f"Successfully posted article '{article.title}' to Twitter (Tweet ID: {tweet_id})")
         else:
-            logger.error(
-                f"Failed to post to Twitter. Status: {response.status_code}, "
-                f"Response: {response.text}"
-            )
-            raise Exception(f"Twitter API returned status {response.status_code}")
+            logger.error(f"Failed to post to Twitter. Response: {response}")
+            raise Exception("Twitter API did not return expected data")
         
     except ImportError:
         logger.error(
-            "requests-oauthlib package not installed. "
-            "Install it with: pip install requests-oauthlib"
+            "tweepy package not installed. "
+            "Install it with: pip install tweepy"
         )
         raise
-    except requests.exceptions.RequestException as e:
-        logger.error(f"Network error posting to Twitter for article '{article.title}': {str(e)}")
+    except tweepy.TweepyException as e:
+        logger.error(f"Twitter API error posting article '{article.title}': {str(e)}")
         raise
     except Exception as e:
         logger.error(f"Error posting to Twitter for article '{article.title}': {str(e)}")
