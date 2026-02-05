@@ -1,8 +1,49 @@
 """
-Custom Permissions for News API
+Custom Permission Classes for News API
 
-This module defines custom permission classes for role-based access control
-in the REST API.
+This module defines Django REST Framework permission classes that implement
+role-based access control for the News Application API. Permissions are
+based on the CustomUser role field (READER, JOURNALIST, EDITOR).
+
+Permission Classes:
+    Role-Based Permissions:
+        IsEditor: Allows access only to users with Editor role
+        IsJournalist: Allows access only to users with Journalist role
+        IsReader: Allows access only to users with Reader role
+        IsEditorOrJournalist: Allows access to Editors or Journalists
+    
+    Object-Level Permissions:
+        CanModifyArticle: Author or Editor can modify article
+        CanApproveArticle: Only Editors can approve articles
+        CanViewArticle: Role-based viewing (readers see approved only)
+    
+    Combined Permissions:
+        IsJournalistOrReadOnly: Journalists can write, others can read
+        IsEditorOrReadOnly: Editors can write, others can read
+
+Usage Example:
+    # In ViewSet or APIView
+    class ArticleViewSet(viewsets.ModelViewSet):
+        permission_classes = [IsAuthenticated, CanModifyArticle]
+    
+    # Multiple permissions (all must pass)
+    permission_classes = [IsAuthenticated, IsJournalist, CanModifyArticle]
+
+Permission Logic:
+    - All permissions require authentication
+    - Role checks are performed against request.user.role
+    - Object permissions check ownership or role-based rules
+    - SAFE_METHODS (GET, HEAD, OPTIONS) typically allowed for read-only
+
+Author:
+    Django News Application Team
+
+Created:
+    February 2026
+
+Dependencies:
+    - Django REST Framework permissions.BasePermission
+    - news.models.CustomUser for role constants
 """
 
 from rest_framework import permissions
