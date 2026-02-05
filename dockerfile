@@ -1,9 +1,10 @@
-# Use Python 3.9 base image
-FROM python:3.9-slim
+# Use Python 3.12 slim image for security and ongoing support
+FROM python:3.12-slim
 
 # Set environment variables
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DEBIAN_FRONTEND=noninteractive
 
 # Set work directory
 WORKDIR /app
@@ -18,16 +19,21 @@ RUN apt-get update && apt-get install -y \
 # Install Python dependencies
 COPY requirements.txt /app/
 RUN pip install --upgrade pip && \
-    pip install -r requirements.txt
+    pip install --no-cache-dir -r requirements.txt
 
 # Copy project files
 COPY . /app/
 
-# Collect static files
-RUN python manage.py collectstatic --noinput || true
+# Create directory for static files
+RUN mkdir -p /app/staticfiles
+
+# Collect static files (with dummy SECRET_KEY for build)
+RUN SECRET_KEY=dummy python manage.py collectstatic --noinput --clear || true
 
 # Expose port
 EXPOSE 8000
 
-# Run the application
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+# Run migrations and start server
+CMD python manage.py migrate --noinput && \
+    python manage.py setup_groups && \
+    python manage.py runserver 0.0.0.0:8000

@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-e!uim&yxcla&9k89f0l_rk^4^hac)zytvf(3#-bi0$ivd(tu**'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-e!uim&yxcla&9k89f0l_rk^4^hac)zytvf(3#-bi0$ivd(tu**')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',')
 
 
 # Application definition
@@ -79,15 +80,15 @@ WSGI_APPLICATION = 'news_project.wsgi.application'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
 # Database configuration for MariaDB
-# Update these settings with your MariaDB credentials
+# Reads from environment variables for Docker and production
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'news_app_db',
-        'USER': 'news_user',
-        'PASSWORD': 'news_password',  # Change this in production
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'NAME': os.environ.get('DB_NAME', 'news_app_db'),
+        'USER': os.environ.get('DB_USER', 'news_user'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', 'news_password'),
+        'HOST': os.environ.get('DB_HOST', 'localhost'),
+        'PORT': os.environ.get('DB_PORT', '3306'),
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
             'charset': 'utf8mb4',
