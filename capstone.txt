@@ -1,12 +1,12 @@
 # Public GitHub Repository Link
 
-https://github.com/GabrielParsons/News_App_Project
+https://github.com/GabrielParsons/Dispatch-News
 
 ---
 
 ## Repository Information
 
-- **Repository Name**: News_App_Project
+- **Repository Name**: Dispatch-News
 - **Owner**: GabrielParsons  
 - **Visibility**: Public
 - **Description**: Django News Application with role-based access control, RESTful API, and comprehensive Sphinx documentation
