@@ -1,0 +1,21 @@
+# Django and REST Framework - Compatible with Python 3.9
+Django==4.2.11
+djangorestframework==3.14.0
+djangorestframework-simplejwt==5.3.1
+
+# Database
+# Using PyMySQL instead of mysqlclient to avoid MySQL/MariaDB conflicts
+# mysqlclient==2.2.1  # Commented out - has issues with mixed MySQL/MariaDB installations
+PyMySQL==1.1.2
+cryptography==46.0.4  # Required by PyMySQL for secure connections
+
+# Image processing
+Pillow==10.2.0
+
+# HTTP requests and OAuth
+requests==2.31.0
+requests-oauthlib==2.0.0
+
+# Documentation
+Sphinx==7.2.6
+sphinx-rtd-theme==2.0.0
