@@ -641,6 +641,7 @@ def create_article(request):
     """
     if request.method == 'POST':
         form = ArticleCreateForm(request.POST)
+        form.instance.author = request.user  # Set author before validation
         if form.is_valid():
             article = form.save(commit=False)
             article.author = request.user
