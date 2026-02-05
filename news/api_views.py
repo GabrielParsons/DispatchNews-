@@ -1,8 +1,64 @@
 """
 Django REST Framework Views for News API
 
-This module contains ViewSets for the RESTful API endpoints with
-role-based access control and subscription filtering.
+This module provides RESTful API endpoints for the News Application using
+Django REST Framework ViewSets. All endpoints require authentication and
+implement role-based access control.
+
+API Endpoints:
+    Articles:
+        GET /api/articles/ - List all approved articles
+        GET /api/articles/subscribed/ - Articles from subscribed sources (readers)
+        GET /api/articles/<id>/ - Retrieve single article
+        POST /api/articles/ - Create article (journalists only)
+        PUT /api/articles/<id>/ - Update article (author/editor)
+        DELETE /api/articles/<id>/ - Delete article (author/editor)
+        POST /api/articles/<id>/approve/ - Approve article (editors only)
+    
+    Newsletters:
+        GET /api/newsletters/ - List all newsletters
+        GET /api/newsletters/<id>/ - Retrieve single newsletter
+        POST /api/newsletters/ - Create newsletter (journalists)
+        PUT /api/newsletters/<id>/ - Update newsletter (author/editor)
+        DELETE /api/newsletters/<id>/ - Delete newsletter (author/editor)
+    
+    Publishers:
+        GET /api/publishers/ - List all publishers
+        GET /api/publishers/<id>/ - Retrieve single publisher
+    
+    Users:
+        GET /api/users/ - List users (authenticated)
+        GET /api/users/<id>/ - Retrieve user profile
+
+Authentication:
+    All endpoints require JWT token authentication.
+    Obtain tokens via POST /api/token/ with username and password.
+    Include token in header: Authorization: Bearer <token>
+
+Authorization:
+    Role-based permissions are enforced:
+    - Readers: Can only view approved content and manage subscriptions
+    - Journalists: Can create content and manage their own articles/newsletters
+    - Editors: Can approve, update, and delete any content
+
+ViewSets:
+    ArticleViewSet: Complete CRUD operations for articles with approval workflow
+    NewsletterViewSet: CRUD operations for newsletters
+    PublisherViewSet: Read-only operations for publishers
+    UserViewSet: Read-only user information
+
+Author:
+    Django News Application Team
+
+Created:
+    February 2026
+
+Dependencies:
+    - Django REST Framework 3.14.0
+    - djangorestframework-simplejwt 5.3.1
+    - news.models: Article, Newsletter, Publisher, CustomUser
+    - news.serializers: Various model serializers
+    - news.permissions: Custom permission classes
 """
 
 from rest_framework import viewsets, status, filters
