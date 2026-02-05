@@ -1,13 +1,66 @@
 """
 Views for News Application
 
-This module contains view functions for:
-- Landing page (public)
-- User registration (public)
-- Article approval workflow (editors only)
-- Article listing and detail views
-- Newsletter views
-- Role-based access control
+This module contains view functions and form classes for the News Application.
+It handles all user-facing pages including article management, newsletters,
+publisher management, and subscription features.
+
+Module Components:
+    Forms:
+        - ArticleCreateForm: Form for creating/editing articles
+        - NewsletterCreateForm: Form for creating/editing newsletters
+        - PublisherCreateForm: Form for creating publishers
+        - UserRegistrationForm: User registration with role selection
+    
+    Views:
+        Public Views:
+            - landing: Homepage with featured content
+            - register: User registration
+        
+        Article Views:
+            - article_list: Browse all approved articles
+            - article_detail: View individual article
+            - create_article: Create new article (journalists)
+            - update_article: Edit existing article (author only)
+            - delete_article: Delete article (author only)
+        
+        Approval Views (Editors):
+            - pending_articles: List articles awaiting approval
+            - approve_article: Approve an article for publication
+            - reject_article: Reject/delete an article
+        
+        Newsletter Views:
+            - newsletter_list: Browse all newsletters
+            - newsletter_detail: View individual newsletter
+            - create_newsletter: Create new newsletter (journalists)
+            - update_newsletter: Edit newsletter (author only)
+            - delete_newsletter: Delete newsletter (author only)
+        
+        Publisher Views:
+            - publisher_list: Browse all publishers
+            - create_publisher: Create new publisher (editors)
+            - toggle_publisher_membership: Join/leave publisher
+        
+        Subscription Views (Readers):
+            - browse_subscriptions: View available subscriptions
+            - toggle_publisher_subscription: Subscribe/unsubscribe to publisher
+            - toggle_journalist_subscription: Subscribe/unsubscribe to journalist
+        
+        Utility Views:
+            - dashboard: Role-specific user dashboard
+            - logout_view: Secure logout (POST only)
+            - access_denied: Permission denied page
+
+Author:
+    Django News Application Team
+
+Created:
+    February 2026
+
+Dependencies:
+    - Django 4.2.11
+    - news.models: CustomUser, Article, Newsletter, Publisher
+    - news.permissions: Role-based permission classes
 """
 
 from django.shortcuts import render, redirect, get_object_or_404
@@ -26,7 +79,26 @@ from .models import Article, Newsletter, Publisher, CustomUser
 # ===== FORMS =====
 
 class ArticleCreateForm(forms.ModelForm):
-    """Form for journalists to create articles."""
+    """
+    Form for creating and editing articles.
+    
+    This form is used by journalists to create new articles or edit existing ones.
+    The publisher field is optional, allowing for independent articles.
+    
+    Attributes:
+        title (CharField): Article title
+        content (TextField): Full article content
+        publisher (ForeignKey): Optional publisher association
+    
+    Meta:
+        model: Article model
+        fields: title, content, publisher
+        
+    Note:
+        The author field is automatically set in the view to the current user.
+        Publisher selection is filtered to show only publishers the journalist
+        has joined.
+    """
     
     class Meta:
         model = Article
