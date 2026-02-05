@@ -1,8 +1,69 @@
 """
 Django REST Framework Serializers for News API
 
-This module defines serializers for converting model instances to/from JSON
-for the RESTful API endpoints.
+This module defines serializers for converting Django model instances to/from
+JSON format for use in the RESTful API. Each serializer handles validation,
+nested relationships, and field transformations.
+
+Serializer Classes:
+    UserSerializer:
+        Basic user information serializer
+        Fields: id, username, email, first_name, last_name, role
+        Read-only: role_display
+    
+    PublisherSerializer:
+        Publisher data with statistics
+        Fields: id, name, description, website, article_count, journalist_count
+        Includes computed fields for counts
+    
+    ArticleListSerializer:
+        Lightweight article representation for lists
+        Fields: id, title, author, publisher, created_at, approved
+        Optimized for performance with select_related
+    
+    ArticleDetailSerializer:
+        Complete article information
+        Fields: All ArticleListSerializer fields plus content, approved_by, approved_at
+        Includes nested author and publisher details
+    
+    ArticleCreateSerializer:
+        Serializer for creating/updating articles
+        Fields: title, content, publisher
+        Author automatically set from request user
+    
+    NewsletterSerializer:
+        Newsletter with article summaries
+        Fields: id, title, description, author, articles, created_at
+        Includes nested article data
+    
+    NewsletterCreateSerializer:
+        Serializer for creating/updating newsletters
+        Fields: title, description, articles
+        Validates article selection and author ownership
+
+Usage:
+    # Serialize a single object
+    serializer = ArticleDetailSerializer(article)
+    data = serializer.data
+    
+    # Serialize a queryset
+    serializer = ArticleListSerializer(articles, many=True)
+    data = serializer.data
+    
+    # Deserialize and validate
+    serializer = ArticleCreateSerializer(data=request.data)
+    if serializer.is_valid():
+        article = serializer.save(author=request.user)
+
+Author:
+    Django News Application Team
+
+Created:
+    February 2026
+
+Dependencies:
+    - Django REST Framework 3.14.0
+    - news.models: Article, Newsletter, Publisher, CustomUser
 """
 
 from rest_framework import serializers
