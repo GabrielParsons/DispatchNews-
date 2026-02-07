@@ -304,7 +304,7 @@
 <a class="viewcode-back" href="../../modules/signals.html#news.signals.post_to_twitter">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">post_to_twitter</span><span class="p">(</span><span class="n">article</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Post approved article to Twitter/X using the API with OAuth 1.0a.</span>
+<span class="sd">    Post approved article to Twitter/X using tweepy library.</span>
 <span class="sd">    </span>
 <span class="sd">    Creates a tweet with:</span>
 <span class="sd">    - Article title</span>
@@ -335,6 +335,9 @@
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;Twitter API credentials are placeholder values. Skipping Twitter post.&quot;</span><span class="p">)</span>
             <span class="k">return</span>
         
+        <span class="c1"># Import tweepy for Twitter API integration</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">tweepy</span>
+        
         <span class="c1"># Prepare tweet content</span>
         <span class="c1"># Twitter allows 280 characters</span>
         <span class="n">max_length</span> <span class="o">=</span> <span class="mi">250</span>  <span class="c1"># Leave room for URL if needed</span>
@@ -354,48 +357,33 @@
             <span class="n">content_preview</span> <span class="o">=</span> <span class="n">article</span><span class="o">.</span><span class="n">content</span><span class="p">[:</span><span class="n">remaining_chars</span> <span class="o">-</span> <span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;...&quot;</span>
             <span class="n">tweet_text</span> <span class="o">+=</span> <span class="n">content_preview</span>
         
-        <span class="c1"># Twitter API v2 endpoint for creating tweets</span>
-        <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.twitter.com/2/tweets&quot;</span>
-        
-        <span class="c1"># Import OAuth1Session for proper authentication</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">requests_oauthlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">OAuth1Session</span>
-        
-        <span class="c1"># Create OAuth1 session with consumer and access credentials</span>
-        <span class="n">twitter</span> <span class="o">=</span> <span class="n">OAuth1Session</span><span class="p">(</span>
-            <span class="n">settings</span><span class="o">.</span><span class="n">TWITTER_API_KEY</span><span class="p">,</span>
-            <span class="n">client_secret</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">TWITTER_API_SECRET</span><span class="p">,</span>
-            <span class="n">resource_owner_key</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">TWITTER_ACCESS_TOKEN</span><span class="p">,</span>
-            <span class="n">resource_owner_secret</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">TWITTER_ACCESS_TOKEN_SECRET</span><span class="p">,</span>
+        <span class="c1"># Authenticate with Twitter API v2 using tweepy</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="n">tweepy</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span>
+            <span class="n">consumer_key</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">TWITTER_API_KEY</span><span class="p">,</span>
+            <span class="n">consumer_secret</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">TWITTER_API_SECRET</span><span class="p">,</span>
+            <span class="n">access_token</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">TWITTER_ACCESS_TOKEN</span><span class="p">,</span>
+            <span class="n">access_token_secret</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">TWITTER_ACCESS_TOKEN_SECRET</span>
         <span class="p">)</span>
         
-        <span class="c1"># Prepare payload</span>
-        <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">tweet_text</span>
-        <span class="p">}</span>
-        
-        <span class="c1"># Make POST request to Twitter API with OAuth 1.0a authentication</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="n">twitter</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">payload</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="c1"># Post tweet using tweepy&#39;s create_tweet method</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">create_tweet</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">tweet_text</span><span class="p">)</span>
         
         <span class="c1"># Check response</span>
-        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">201</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Successfully posted article &#39;</span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">&#39; to Twitter&quot;</span><span class="p">)</span>
-            <span class="n">tweet_data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Twitter response: </span><span class="si">{</span><span class="n">tweet_data</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">data</span><span class="p">:</span>
+            <span class="n">tweet_id</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Successfully posted article &#39;</span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">&#39; to Twitter (Tweet ID: </span><span class="si">{</span><span class="n">tweet_id</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Failed to post to Twitter. Status: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">, &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;Response: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">&quot;</span>
-            <span class="p">)</span>
-            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Twitter API returned status </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Failed to post to Twitter. Response: </span><span class="si">{</span><span class="n">response</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Twitter API did not return expected data&quot;</span><span class="p">)</span>
         
     <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-            <span class="s2">&quot;requests-oauthlib package not installed. &quot;</span>
-            <span class="s2">&quot;Install it with: pip install requests-oauthlib&quot;</span>
+            <span class="s2">&quot;tweepy package not installed. &quot;</span>
+            <span class="s2">&quot;Install it with: pip install tweepy&quot;</span>
         <span class="p">)</span>
         <span class="k">raise</span>
-    <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">RequestException</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Network error posting to Twitter for article &#39;</span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">tweepy</span><span class="o">.</span><span class="n">TweepyException</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Twitter API error posting article &#39;</span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">raise</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error posting to Twitter for article &#39;</span><span class="si">{</span><span class="n">article</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>

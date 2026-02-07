@@ -5,14 +5,37 @@
 
 import os
 import sys
-import django
 
 # Add project root to Python path
 sys.path.insert(0, os.path.abspath('../..'))
 
-# Configure Django settings
-os.environ['DJANGO_SETTINGS_MODULE'] = 'news_project.settings'
-django.setup()
+# Configure Django settings for documentation without requiring database
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'news_project.settings')
+
+# Mock Django setup to avoid database requirement during documentation build
+try:
+    import django
+    from django.conf import settings
+    if not settings.configured:
+        settings.configure(
+            DEBUG=True,
+            DATABASES={
+                'default': {
+                    'ENGINE': 'django.db.backends.sqlite3',
+                    'NAME': ':memory:',
+                }
+            },
+            INSTALLED_APPS=[
+                'django.contrib.contenttypes',
+                'django.contrib.auth',
+                'news',
+            ],
+            SECRET_KEY='documentation-build-key',
+        )
+    django.setup()
+except Exception:
+    # If Django setup fails, continue anyway for documentation build
+    pass
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information

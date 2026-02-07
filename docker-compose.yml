@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - sqlite-data:/app/data
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=your-secret-key-change-in-production
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py setup_groups &&
+             python manage.py runserver 0.0.0.0:8000"
+
+volumes:
+  sqlite-data:
