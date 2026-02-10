@@ -18,6 +18,39 @@ A comprehensive Django-based news application with role-based access control, RE
 
 ## 🛠️ Setup Instructions
 
+### 📋 Environment Variables Reference
+
+**Before you begin setup**, ensure you have these credentials and configurations ready:
+
+```env
+# Django Settings
+DEBUG=True
+SECRET_KEY=<generate-unique-key>  # Required - see generation command below
+
+# Database Configuration
+DB_NAME=news_app_db
+DB_USER=news_user
+DB_PASSWORD=<strong-password>     # Required - use strong password
+DB_HOST=localhost                  # or 'db' for Docker
+DB_PORT=3306
+
+# Docker Deployment Only
+DB_ROOT_PASSWORD=<strong-password> # Required for Docker setup
+```
+
+**How to generate SECRET_KEY:**
+```bash
+python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
+```
+
+**⚠️ Security Requirements:**
+- Never commit `.env` file to version control (already in `.gitignore`)
+- Use strong, unique passwords for database credentials
+- Generate a new SECRET_KEY for each deployment
+- For production, use environment variables instead of `.env` file
+
+---
+
 ### Option 1: Local Development with venv
 
 1. **Clone and navigate to repository**
@@ -163,24 +196,6 @@ docker-compose ps  # Docker
 brew services list  # macOS Homebrew
 ```
 
-## 📄 Environment Variables Reference
-
-Required in `.env` file:
-
-```env
-# Django
-DEBUG=True
-SECRET_KEY=<generate-unique-key>
-
-# Database  
-DB_NAME=news_app_db
-DB_USER=news_user
-DB_PASSWORD=<strong-password>
-DB_HOST=localhost  # or 'db' for Docker
-DB_PORT=3306
-
-# Docker only
-DB_ROOT_PASSWORD=<strong-password>
-```
+---
 
 Built with Django 4.2, Python 3.12, and MariaDB
